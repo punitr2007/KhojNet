@@ -1,0 +1,32 @@
+# Domain tiers. Tier 1 = india-osint registry (dtc-driver-hiring/tools/repos/india-osint) + `extra` below.
+
+[tier1]
+extra = [
+  "dtc.delhi.gov.in", "transport.delhi.gov.in", "delhi.gov.in", "convergence.co.in", "dimts.in",
+  "cag.gov.in", "heavyindustries.gov.in", "cesl.eproc.in", "govtprocurement.delhi.gov.in",
+  "delhihighcourt.nic.in", "dsssb.delhi.gov.in", "morth.nic.in", "indiacode.nic.in",
+  "delhiassembly.nic.in", "icra.in", "careratings.com", "crisil.com", "indiankanoon.org",
+  "eprocure.gov.in", "loksabha.nic.in", "sansad.in",
+]
+# Never automated: CAPTCHA / WAF / login. fetch() emits a HITL card instead.
+gated = [
+  "delhipolice.gov.in", "services.ecourts.gov.in", "judgments.ecourts.gov.in", "gem.gov.in",
+  "sarathi.parivahan.gov.in", "vahan.parivahan.gov.in", "indiankanoon.org", "cesl.eproc.in",
+]
+
+[tier2]
+domains = [
+  "indianexpress.com", "tribuneindia.com", "hindustantimes.com", "millenniumpost.in",
+  "nationalheraldindia.com", "sundayguardianlive.com", "indiatvnews.com", "oneindia.com",
+  "aninews.in", "ptinews.com", "wionews.com", "telegraphindia.com", "thehindu.com",
+  "timesofindia.indiatimes.com", "theprint.in", "evreporter.com", "powerline.net.in",
+  "mercomindia.com", "autocarpro.in", "auto.economictimes.indiatimes.com",
+]
+
+[tier3]
+domains = ["web.archive.org", "opencorporates.com", "worldbank.org", "adb.org", "uitp.org", "itdp.org"]
+
+[router]
+# Stage B-D run when fewer than `min_official_hits` gated IN_OFFICIAL hits score above `score_floor`.
+min_official_hits = 2
+score_floor = 0.5  # sigmoid(rerank logit) > 0.5: the reranker judges the hit relevant

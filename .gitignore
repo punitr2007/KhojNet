@@ -1,0 +1,27 @@
+# Secrets & environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+**/secrets/**
+.encryption-key
+
+# Local corpora, scraped trials, and vector indexes
+sources/
+scraped_trials/
+data/
+indexes/
+*.db
+*.sqlite
+*.sqlite3
+
+# Python & Node artifacts
+.venv/
+__pycache__/
+*.pyc
+node_modules/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
