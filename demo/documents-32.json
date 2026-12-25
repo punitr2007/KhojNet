@@ -1,0 +1,130 @@
+{
+"id": 32,
+"label": "https://dtc.delhi.gov.in/sites/default/files/volume_ii_dca_e_bus.pdf",
+"url": "https://dtc.delhi.gov.in/sites/default/files/volume_ii_dca_e_bus.pdf",
+"sha256": "6c30131a9f5bced0b65fbcc1767aab8dd217d52ecafe6436dba4a4cdbf53fc18",
+"fetched_at": "2026-12-23T06:43:40+00:00",
+"http_status": 200,
+"tier": "IN_OFFICIAL",
+"doc_type": "pdf",
+"jurisdiction_state": "Delhi",
+"passages": 16,
+"pages": 212,
+"ocr": 1,
+"title": "Volume ii DCA e bus",
+"tender": true,
+"items": [
+{
+"id": 1504,
+"page": 44,
+"section": "page 44",
+"text": "13.8\nProcurement of Buses\nUpon approval of the Prototype Bus in accordance with the provision of Clause 13.7, the \noperator shall procure the remaining Buses which shall include readiness of Buses for \ncommencement of Services, in accordance with the provisions of Schedule -G and shall \ncomply with timelines specified therein. The operator agrees that the Buses shall include \nthe same specifications and standards as the approved Prototype provided in this Article 13.",
+"ocr": 0
+},
+{
+"id": 1505,
+"page": 44,
+"section": "page 44",
+"text": "13.9 \nDelay in Procurement\n13.9.1 In the event the Operator is unable to procure any Bus as per this Article 13, for reasons not \nattributable to the Authority or due to a Force Majeure Event, the Operator shall pay Damages \nat the rate of 0.1 % of the Performance Security per Bus for each day of delay for each Bus \n(whose procurement is delayed) till the date of procurement of such Bus.",
+"ocr": 0
+},
+{
+"id": 1506,
+"page": 44,
+"section": "page 44",
+"text": "ch Bus \n(whose procurement is delayed) till the date of procurement of such Bus.\n13.9.2 If the procurement of any Bus is delayed by a period exceeding 60 (sixty) days as provided \nin the Procurement Schedule or if the Damages payable by the Operator for such delay in \nprocurement of Buses amounts to 10% (percent) of the Performance Security, notwithstanding \nanything provided in this Agreement, it shall be regarded as an Operator Event of Default.",
+"ocr": 0
+},
+{
+"id": 1507,
+"page": 44,
+"section": "page 44",
+"text": "rovided in this Agreement, it shall be regarded as an Operator Event of Default.\n13.9.3 The Damages payable by the Operator shall become due and payable within 7 (seven) days of \nreceipt of notice in this regard from the Authority.",
+"ocr": 0
+},
+{
+"id": 1508,
+"page": 44,
+"section": "page 44",
+"text": "13.10 \nReadiness for Commencement of Service\n13.10.1 The Operator agrees that it shall undertake such activities as required under Applicable Law, \nApplicable Permits and Good Industry Practice for achieving Readiness for Commencement \nof Services. Without limiting the generality of the foregoing, the such activities shall include:\n(a) \nJoint inspection of Buses with the Authority;\n(b) \nCertificate of Registration;\n(c) \nCertificate of Fitness;\n(d) \nPayment of taxes;\n(e) \nInsurance of Buses as specified in Article 25;",
+"ocr": 0
+},
+{
+"id": 1509,
+"page": 44,
+"section": "page 44",
+"text": "(d) \nPayment of taxes;\n(e) \nInsurance of Buses as specified in Article 25; and\n(f) \nAny other readiness related activity to ensure roadworthiness of the Buses.\n13.10.2 The Operator shall achieve Readiness for Commencement of Service for each Lot of Buses \nprocured by it in accordance with Article 14, no later than 30 (thirty) days from the date of \nprocurement of such Lot of Buses, or any extended period as may be agreed upon by the \nParties.",
+"ocr": 0
+},
+{
+"id": 1510,
+"page": 44,
+"section": "page 44",
+"text": "13.11 \nDamage due to accident\n13.11.1 The Operator shall be liable for any damage to the Bus on account of accidents. The \nOperator agrees that it shall undertake repair and rectification of such damaged Bus such \nthat the Bus conforms to the Specifications and Standards, to the satisfaction of the\n44",
+"ocr": 0
+},
+{
+"id": 1511,
+"page": 45,
+"section": "page 45",
+"text": "Authority.\n13.11.2 The Operator agrees that the Authority shall not be responsible for any liability arising out of \nany civil or criminal proceedings instituted by affected parties, as a result of such accident of \nthe Bus and the Operator agrees that it shall keep the Authority indemnified against any third- \nparty claims arising from such accidents.\n13.11.3 The Operator shall notify the relevant Government Instrumentalities and the Authority of any \naccidents verbally, within 1 (one) hour of its occurrence followed by a written notice and in \nthe event, such accident involves any fatality, the Operator shall intimate such accident \nverbally within 5 (five) minutes of the occurrence of such accident, followed by a written \nnotice. Where any persons involved in the accident have suffered injuries, the Operator shall \nco-ordinate with the relevant Government Instrumentalities to ensure timely medical help and \ntreatment. The Authority shall provide reasonable assistance support to the Operator on best \nefforts basis.",
+"ocr": 0
+},
+{
+"id": 1512,
+"page": 45,
+"section": "page 45",
+"text": "The Authority shall provide reasonable assistance support to the Operator on best \nefforts basis.\n13.11.4 In the event of an accident of a Bus leading to its complete destruction, such that the Bus \ncannot be repaired and operated in normal circumstances, and is rendered inoperable, the \nOperator shall replace such damaged Bus with a new Bus of such make and model which \nmeets the Specifications and Standards and as acceptable to the Authority. The Operator \nagrees that any Bus brought as a replacement to a damaged Bus in accordance with this \nClause 13.11.4 shall be used in the Service for the remaining Contract Period.\n45",
+"ocr": 0
+},
+{
+"id": 1889,
+"page": 159,
+"section": "page 159",
+"text": "Annex - I \nPenalty\nBus Operation - Penalty shall be applied per incident\nSl. No.\nIncidents\nPenalty (In Rs.)\n1.\nOperator not responding to more than 3 consecutive \ndirections sent by Authority\n500\n2.\nDriver Not stopping at Station designated as per \nOperating Plan unless authorized by Authority\n200\n3.\nDriver Stopping at Station not designated as per \nOperating Plan unless authorized by Authority\n200\n4.\nChanging bus route without authorization of Authority\n2,000\n5.\nUse of electronic equipment like Radio or Music \nsystem unless authorized by Authority\n1,000",
+"ocr": 0
+},
+{
+"id": 1890,
+"page": 159,
+"section": "page 159",
+"text": "onic equipment like Radio or Music \nsystem unless authorized by Authority\n1,000\n6.\nUse of Cell phone by Driver while driving\n2,000\n7.\nDriver not wearing clean uniform as Approved by \nAuthority\n100\n8.\nDriver in drunken state\n3,000\n9.\nMisbehaviour by driver with Authority officials\n2,000\n10.\nCausing accident due to irresponsible driving\n3,000\n11.\nDriving above speed limit set by Authority\n2,000\n12.\nDeliberate non adherence of the schedule timings \nincluding late running\n1,000\n13.\nDriver committing fatal accident\n10,000 &\n(Operator should change the \ndriver before next working \nday)",
+"ocr": 0
+},
+{
+"id": 1891,
+"page": 159,
+"section": "page 159",
+"text": "accident\n10,000 &\n(Operator should change the \ndriver before next working \nday)\n14.\nInsurance Policy not in force\n10,000\n(liable \nfor \ntermination \nof \nagreement)\n15.\nDamage to the any vehicle tracking equipment or \nany Intelligent\nTransit \nManagement \nSystem \ninstalled \nby \nAuthority/Operator\n2,000\n159",
+"ocr": 0
+},
+{
+"id": 2026,
+"page": 197,
+"section": "page 197",
+"text": "SCHEDULE-O\n(See Clause 5.5.4)\nSTAFFING QUALIFICATIONS\n1.\nDrivers:\nThe Operator to ensure that the driver complies with the following conditions:\n(a)\nMust be a holder of a valid Driving license in accordance with Applicable Laws for\nat least 3 years preceding the date of employment; (the Operator to submit copies of\nthe licenses of all such Drivers appointed by it to the Authority for its record);",
+"ocr": 1
+},
+{
+"id": 2027,
+"page": 197,
+"section": "page 197",
+"text": "e licenses of all such Drivers appointed by it to the Authority for its record);\n(b)\nShould possess minimum tenth standard qualifications and any other educational/\nother requirements such as Public Service Vehicle (PSV) badge issued by Transport\nDepartment, GNCTD as prescribed under Applicable Law;",
+"ocr": 1
+},
+{
+"id": 2028,
+"page": 197,
+"section": "page 197",
+"text": "(0)\nShould possess minimum 3 years” experience of driving heavy transport vehicles in\nIndia and not allowed to drive the heavy transport vehicles beyond the age of 60 years;\n(d)\nShould not have been blacklisted from operation of a heavy commercial vehicle and\nor a transport vehicle;\n(e)\nShould not have any pending cases related to fatal accidents or traffic fines due or\nhave his license suspended at any time during the last 3 years preceding Effective\nDate;\n®\nShould meet all requirements specified under Applicable Laws including without\nlimitation, the Central Motor Vehicle Rules, 1989.",
+"ocr": 1
+},
+{
+"id": 2029,
+"page": 197,
+"section": "page 197",
+"text": "(2)\nShould be medically\nfit for driving heavy transport vehicle as per DTC Medical\nstandard for the post of driver and should not have been convicted by any court of\nlaw.\n197",
+"ocr": 1
+}
+]
+}

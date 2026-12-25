@@ -1,0 +1,20 @@
+{
+"tender_id": "DCGM/SBU/936/2020/AC",
+"authority": "Delhi Transport Corporation (DTC)",
+"title": "Selection of Bus Operator for supply, operation and maintenance of 300 air conditioned fully built low floor electric buses of 12 mtrs. length under opex model on PPP (BOOT) basis (under FAME-II Scheme)",
+"operator": null,
+"bus_count": 300,
+"driver_clauses": [
+"The Operator agrees that Drivers appointed by it for the performance of Services shall comply with the requirements set forth in Schedule-O.",
+"Prior to engaging any Driver for operating the Buses, under and in accordance with this Contract, the Operator shall ensure that each such Driver receives a combination of classroom instruction and behind-the-wheel instruction as specified in Article 23 sufficient to enable each Driver to operate the Bus in a safe and efficient manner in terms of this Contract.",
+"The Operator shall ensure that each Driver receives refresher training course from time to time during the Contract Period as specified in Clause 23.2.",
+"The Operator shall ensure that all Drivers, personnel and staff wear uniform as approved by the Authority. The Operator shall at its own cost and expense, provide uniforms and shall ensure that Drivers and any other personnel and staff employed by it shall, at all times, wear clean uniforms while on duty or doing any act in relation to the Project.",
+"In case of fatal accident, Driver to undergo immediately for refresher training course and pass a skill test in IDTR and undergo medical check up for eye sight conducted by a medical board."
+],
+"dates": {
+"issue": null,
+"amendment": null,
+"bid_due": null
+},
+"source": "https://dtc.delhi.gov.in/sites/default/files/volume_ii_dca_e_bus.pdf"
+}

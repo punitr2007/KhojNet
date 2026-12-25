@@ -82,6 +82,16 @@ def _not_retrieved(db: sqlite3.Connection, url: str, reason: str, anchors: Ancho
 
 def fetch(db: sqlite3.Connection, url: str, *, tier: str | None = None, anchors: Anchors | None = None,
           client: httpx.Client | None = None, _wayback: bool = True) -> dict:
+    """Never raises for a bad page or file: one unreadable PDF must not end an investigation."""
+    try:
+        return _fetch(db, url, tier, anchors, client, _wayback)
+    except Exception as e:
+        log.warning("could not archive %s: %s", url, type(e).__name__)
+        return {"url": url, "state": "unreadable", "error": f"{type(e).__name__}: {e}"}
+
+
+def _fetch(db: sqlite3.Connection, url: str, tier: str | None, anchors: Anchors | None,
+           client: httpx.Client | None, _wayback: bool) -> dict:
     tier = tier or config.tier_of(url)
     if config.is_gated(url):
         return {"url": url, "state": "captcha", "card": _not_retrieved(db, url, "gated portal (CAPTCHA/WAF/login)", anchors)}
@@ -92,7 +102,7 @@ def fetch(db: sqlite3.Connection, url: str, *, tier: str | None = None, anchors:
         return {"url": url, "state": "error", "error": f"{type(e).__name__}: {e}"}
     ctype = r.headers.get("content-type", "").lower()
     body = "" if "pdf" in ctype else r.text
-    state = classify(r.status_code, body, url, ctype)
+    state = classify(r.status_code, body, url, ctype) if r.content else "unreadable"
     out = {"url": url, "state": state, "http_status": r.status_code}
     if state == "ok":
         out["doc_id"] = _save_and_ingest(db, r.content, url, _ext(url, ctype), tier, r.status_code)

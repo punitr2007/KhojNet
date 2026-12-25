@@ -32,6 +32,29 @@ def pack(hits: list[dict], limit: int = 1200) -> list[dict]:
 
 # --- grounding -------------------------------------------------------------
 
+_WORDS = {w: str(n) for n, w in enumerate("one two three four five six seven eight nine ten eleven twelve".split(), 1)}
+_WORDS |= {w: str(n) for n, w in enumerate("first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth".split(), 1)}
+_WORDS |= {"fifteen": "15", "twenty": "20", "twenty four": "24", "twenty-four": "24", "thirty": "30", "sixty": "60", "ninety": "90"}
+_WORD = re.compile(r"\b(" + "|".join(sorted(_WORDS, key=len, reverse=True)) + r")\b", re.I)
+_UNIT = re.compile(r"\b(\d+(?:\.\d+)?)[\s-]+(minute|hour|day|week|month|year|crore|lakh)", re.I)
+
+
+def _figures(text: str) -> tuple[set[str], set[tuple[str, str]]]:
+    t = re.sub(r"(?<=[A-Za-z])(?=\d)", " ", " ".join(text.split()))  # OCR joins words: "minimum of01 month"
+    t = _WORD.sub(lambda m: _WORDS[m.group().lower()], t)
+    t = re.sub(r"(?<=\d),(?=\d)", "", re.sub(r"\(\s*\d+\s*\)", "", t))  # "1 (one) hour" -> "1 hour"; "10,000" -> "10000"
+    t = re.sub(r"\b0+(?=\d)", "", t)
+    return set(re.findall(r"\d+(?:\.\d+)?", t)), {(n, u.lower()) for n, u in _UNIT.findall(t)}
+
+
+def unverified_figures(claim: str, sources: str) -> list[str]:
+    """Numbers and time limits in a claim that its cited pages do not contain. Citations prove the page, not the
+    figure: a model once turned "1 (one) hour" into "one minute" with a correct citation."""
+    (nums, units), (have, have_units) = _figures(claim), _figures(sources)
+    bad = {f"{n} {u}" for n, u in units - have_units}
+    return sorted(bad | {n for n in nums - have if len(n) > 1 and not any(b.startswith(n + " ") for b in bad)})
+
+
 def ground(claims: list[dict], evidence: list[dict]) -> list[dict]:
     """Keep only claims whose every citation is in the pack; tag = weakest tag among cited evidence."""
     by_id = {e["id"]: e for e in evidence}
@@ -42,7 +65,8 @@ def ground(claims: list[dict], evidence: list[dict]) -> list[dict]:
             continue
         weakest = min((by_id[i]["tag"] for i in ids), key=TAG_RANK.__getitem__)
         out.append({"text": c["text"].strip(), "citation_ids": ids, "cites": [by_id[i]["cite"] for i in ids],
-                    "tag": weakest})
+                    "tag": weakest,
+                    "unverified": unverified_figures(c["text"], " ".join(by_id[i]["text"] + " " + by_id[i]["cite"] for i in ids))})
     return out
 
 

@@ -1,0 +1,36 @@
+# Publishes the read-only demo: the real web app over the recorded answers in demo/.
+name: Demo site
+on:
+  push:
+    branches: [main]
+    paths: [src/khojnet/web/**, demo/**, .github/workflows/pages.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build
+        run: |
+          mkdir -p _site/static
+          cp src/khojnet/web/* _site/static/
+          cp -r demo _site/demo
+          sed 's/<html /<html data-demo /' _site/static/index.html > _site/index.html
+          rm _site/static/index.html
+          grep -q 'data-demo' _site/index.html
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v5

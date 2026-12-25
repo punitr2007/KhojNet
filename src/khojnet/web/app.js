@@ -14,7 +14,24 @@ function h(tag, props = {}, ...kids) {
   return el;
 }
 
+// The GitHub Pages site is this same app over recorded answers (demo/*.json): nothing can run there.
+const DEMO = "demo" in document.documentElement.dataset;
+const REPO = "https://github.com/punitr2007/KhojNet";
+async function demoApi(path) {
+  const [name, query] = path.split("?");
+  if (name === "search") {
+    const words = new URLSearchParams(query).get("q").toLowerCase().split(/\s+/), docs = await demoApi("documents");
+    const found = (await Promise.all(docs.map(async d => (await demoApi(`documents/${d.id}`)).items.map(p =>
+      ({ doc_id: d.id, title: d.title, page: p.page, url: d.url, tag: "official_record", text: p.text }))))).flat();
+    return found.filter(p => words.every(w => p.text.toLowerCase().includes(w))).slice(0, 20);
+  }
+  const r = await fetch(`demo/${name.replaceAll("/", "-")}.json`);
+  if (!r.ok) throw new Error("That is not part of this demo.");
+  return r.json();
+}
+
 async function api(path, opts = {}) {
+  if (DEMO) return demoApi(path);
   let r;
   try {
     r = await fetch("/api/" + path, { ...opts, headers: { "X-KhojNet": "1", ...(opts.json ? { "Content-Type": "application/json" } : {}) },
@@ -44,13 +61,13 @@ function copyBtn(text, label = "Copy", cls = "btn") {
 }
 
 // ---------- shell ----------
-let status = { states: [], activity: [] };
+let status = { states: [], activity: [] }, recorded = [];
 async function refreshShell() {
   const [s, list] = await Promise.all([api("status"), api("investigations")]);
-  status = s;
+  status = s; recorded = list;
   $("#scope").textContent = `${plural(s.records, "record")} archived`;
   $("#lookup-count").textContent = s.open_lookups || "";
-  $("#engine").textContent = [s.model ? `Findings written by ${s.model}.` : "No language model set: findings are key passages.",
+  $("#engine").textContent = DEMO ? "Demo: recorded answers from official records." : [s.model ? `Findings written by ${s.model}.` : "No language model set: findings are key passages.",
     ...s.problems].join(" ");
   const id = location.hash.match(/^#\/i\/(\d+)/)?.[1];
   $("#recent-label").hidden = !list.length;
@@ -117,13 +134,17 @@ function compose(draft = {}) {
       h("label", { class: "check" }, llm, h("span", {}, "Write findings", h("small", {}, "Sends the matching passages to the language model. Off keeps everything on this machine.")))),
     err, go);
   q.addEventListener("keydown", e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) form.requestSubmit(); });
+  if (DEMO) { q.disabled = state.disabled = online.disabled = llm.disabled = go.disabled = true; }
   main.replaceChildren(
+    DEMO ? h("p", { class: "notice" }, "This is a demo with recorded answers, so new questions are switched off. Open one of the examples, or ",
+      h("a", { class: "link", href: REPO }, "run KhojNet on your own computer"), " to ask your own.") : "",
     h("div", { class: "title-row" }, h("div", {}, h("h1", {}, "New investigation"),
       h("p", { class: "sub" }, "Every finding cites an archived record. People who only share a name are set aside, with the reason."))),
     h("div", { class: "split" }, form,
-    h("section", { class: "examples" }, h("h2", {}, "Ways to ask"), h("ul", {}, EXAMPLES.map(([t, x]) =>
+    h("section", { class: "examples" }, h("h2", {}, DEMO ? "Recorded examples" : "Ways to ask"), h("ul", {}, DEMO ? recorded.map(i =>
+      h("li", {}, h("a", { class: "example", href: `#/i/${i.id}` }, i.query))) : EXAMPLES.map(([t, x]) =>
       h("li", {}, h("button", { type: "button", onclick: () => { q.value = x; q.focus(); } }, x, h("small", {}, t))))))));
-  if (matchMedia("(min-width: 861px)").matches) q.focus();
+  if (matchMedia("(min-width: 861px)").matches && !DEMO) q.focus();
 }
 
 // ---------- investigation ----------
@@ -163,7 +184,7 @@ async function investigation(id, si, tab, live) {
   const body = { findings, records: s => checksTable(s, records), lookups: lookupLinks, rti }[tab];
   main.replaceChildren(
     h("div", { class: "title-row" }, h("div", {}, h("h1", { class: inv.query.length > 60 ? "long" : null }, inv.query), verdict(s, to(secs.indexOf(s), "records"))),
-      h("div", { class: "actions" }, del, again, copyBtn(() => brief(inv), "Copy brief", "btn primary"))),
+      h("div", { class: "actions" }, !DEMO && [del, again], copyBtn(() => brief(inv), "Copy brief", "btn primary"))),
     secs.length > 1 && h("nav", { class: "segmented", "aria-label": "Parts of the question" }, secs.map((x, i) =>
       h("a", { href: to(i, "findings"), "aria-current": x === s ? "true" : null }, sectionName(x)))) || "",
     h("nav", { class: "tabs", "aria-label": "Views" }, tabs.map(([k, t, n]) =>
@@ -191,6 +212,7 @@ function running(inv, live, done) {
   return tick();
 }
 
+const warn = c => c.unverified?.length ? `Check the source: “${c.unverified.join("”, “")}” does not appear on the cited page.` : "";
 function findings(s) {
   const ev = Object.fromEntries(s.evidence.map(e => [e.id, e]));
   const reader = h("aside", { class: "panel reader", "aria-label": "Source passage" });
@@ -203,13 +225,13 @@ function findings(s) {
     reader.replaceChildren(
       h("div", { class: "top" }, kind(e.tag), h("h2", {}, e.title), h("p", { class: "meta" }, [e.page && `Page ${e.page}`, host(e.url)].filter(Boolean).join(", "))),
       passage(e.text, claim),
-      h("div", { class: "foot" }, h("a", { class: "link", href: fileHref(e.doc_id, e.page), target: "_blank" }, "Open archived copy"),
+      h("div", { class: "foot" }, copyLink(e.doc_id, e.page, e.url),
         h("a", { class: "link", href: `#/archive/${e.doc_id}` }, "About this record")));
     if (matchMedia("(max-width: 1100px)").matches) btn.closest(".body").append(reader);
   };
   const draw = () => list.replaceChildren(...s.claims.map((c, i) => (!filter || c.tag === filter) && h("li", { class: "noting" },
     h("span", { class: "margin" }, i + 1),
-    h("div", { class: "body" }, h("p", {}, c.text), h("div", { class: "sources" }, kind(c.tag),
+    h("div", { class: "body" }, h("p", {}, c.text), warn(c) && h("p", { class: "warn" }, warn(c)), h("div", { class: "sources" }, kind(c.tag),
       c.citation_ids.map(id => h("button", { class: "cite", type: "button", title: ev[id].title, "aria-pressed": "false", onclick: e => open(id, e.currentTarget, c.text) },
         c.tag !== "official_record" && host(ev[id].url) || short(ev[id].title), ev[id].page ? `, p. ${ev[id].page}` : "")))))).filter(Boolean));
   const chips = h("div", { class: "filters", role: "group", "aria-label": "Show only" }, kinds.map(k => {
@@ -221,16 +243,25 @@ function findings(s) {
     return b;
   }));
   draw();
-  if (!s.claims.length) return h("div", { class: "panel empty" }, h("strong", {}, "No record in the archive matches"),
-    s.hitl_cards.length ? "The official record is behind a CAPTCHA. Do the lookups in the next tab, or rerun with web search on." : "Rerun with web search on, or add records to the archive.");
+  if (!s.claims.length) return h("div", { class: "panel" }, h("div", { class: "empty" }, h("strong", {}, "No record in the archive matches"),
+    s.hitl_cards.length ? "The official record is behind a CAPTCHA. Do the lookups in the next tab, or rerun with web search on." : "Rerun with web search on, or add records to the archive."), searched(s));
   const wide = matchMedia("(min-width: 1101px)").matches;
   const view = h("div", { class: "split" }, h("section", { class: "panel" },
     h("header", {}, h("h2", {}, "Findings"), kinds.length > 1 && chips),
     s.mode.startsWith("extractive") && h("p", { class: "unknown" }, s.mode === "extractive" ? "Key passages, quoted without a language model." : "The language model was unavailable, so these are key passages quoted as they stand. Rerun to try again."),
     list,
-    s.gaps.length > 0 && h("div", { class: "unknown" }, h("h2", {}, "Still unknown"), h("ul", {}, s.gaps.map(g => h("li", {}, g))))), wide && reader);
+    s.gaps.length > 0 && h("div", { class: "unknown" }, h("h2", {}, "Still unknown"), h("ul", {}, s.gaps.map(g => h("li", {}, g)))), searched(s)), wide && reader);
   if (wide) queueMicrotask(() => $(".cite", list)?.click());
   return view;
+}
+
+const FETCHED = { ok: "Read", ok_rendered: "Read", not_found: "Page not found", blocked: "Refused automated access", captcha: "Asks for a CAPTCHA",
+  js_shell: "Only works interactively", unreadable: "Empty or damaged file", error: "Did not answer" };
+function searched(s) {
+  if (!s.fetched?.length) return s.stages.length > 1 && h("p", { class: "unknown" }, "The web search found no pages to open.");
+  return h("details", { class: "unknown" }, h("summary", {}, `Web search opened ${plural(s.fetched.length, "page")}, ${s.fetched.filter(f => f.state.startsWith("ok")).length} readable`),
+    h("ul", {}, s.fetched.map(f => h("li", {}, h("a", { class: "link", href: f.url, target: "_blank", rel: "noreferrer noopener" }, short(f.url.replace(/^https?:\/\/(www\.)?/, ""))),
+      ` ${FETCHED[f.snapshot?.doc_id ? "ok" : f.state] || f.state}`))));
 }
 
 // The whole page is shown for context. The lines that share the most words with the finding are marked and scrolled to.
@@ -251,7 +282,8 @@ function passage(text, claim) {
 
 const host = u => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return ""; } };
 const short = t => (t.length > 58 ? t.slice(0, 56).trimEnd() + "…" : t);
-const fileHref = (id, page) => `/api/documents/${id}/file${page ? `#page=${page}` : ""}`;
+const fileHref = (id, page, url) => (DEMO ? url : `/api/documents/${id}/file`) + (page ? `#page=${page}` : "");
+const copyLink = (id, page, url, cls = "link") => (!DEMO || url) && h("a", { class: cls, href: fileHref(id, page, url), target: "_blank", rel: "noreferrer noopener" }, DEMO ? "Open the original" : "Open archived copy");
 
 // The signature view: what you asked for beside what each record says.
 function checksTable(s, records) {
@@ -310,7 +342,7 @@ function rti(s) {
 
 function brief(inv) {
   return [`# ${inv.query}`, `KhojNet, ${day(inv.finished_at)}`, ...inv.result.sections.flatMap(s => ["", `## ${sectionName(s)}`,
-    ...(s.claims.length ? s.claims.map((c, i) => `${i + 1}. ${c.text} (${KIND[c.tag]}) ${c.cites.join(" ")}`) : ["No matching record in the archive."]),
+    ...(s.claims.length ? s.claims.map((c, i) => `${i + 1}. ${c.text} (${KIND[c.tag]}) ${c.cites.join(" ")}${warn(c) && ` [${warn(c)}]`}`) : ["No matching record in the archive."]),
     ...(s.gaps.length ? ["", "### Still unknown", ...s.gaps.map(g => `- ${g}`)] : []),
     ...(s.excluded_false_positives.length ? ["", "### Set aside", ...s.excluded_false_positives.map(x => `- ${x.title || x.cite}: ${x.reason}`)] : []),
     ...(s.rti.length ? ["", "### RTI questions", ...s.rti.map(q => `- (${q.to}) ${q.question}`)] : [])])].join("\n");
@@ -355,7 +387,7 @@ async function archive(live) {
       h("header", {}, h("h2", {}, results.length ? `Best ${results.length} passages for “${q}”` : `Nothing matches “${q}”`), h("button", { class: "link", type: "button", onclick: () => { results = null; q = search.value = ""; draw(); } }, "Back to all records")),
       results.map(e => h("article", { class: "pass-item" }, h("a", { class: "link", href: `#/archive/${e.doc_id}` }, e.title), " ",
         h("span", { class: "meta" }, e.page ? `Page ${e.page} ` : ""), h("p", { class: "clamp" }, e.text), h("div", { class: "sources" }, kind(e.tag),
-          h("a", { class: "cite", href: fileHref(e.doc_id, e.page), target: "_blank" }, "Open archived copy")))))
+          copyLink(e.doc_id, e.page, e.url, "cite")))))
       : rows.length ? h("section", { class: "panel scroll" }, h("table", { class: "fold" },
         h("thead", {}, h("tr", {}, h("th", {}, "Record"), h("th", {}, "Kind"), h("th", { class: "n" }, "Pages"), h("th", { class: "n" }, "Passages"), h("th", { class: "n" }, "Archived"))),
         h("tbody", {}, rows.map(d => h("tr", {},
@@ -369,7 +401,7 @@ async function archive(live) {
     try { results = await api(`search?${new URLSearchParams({ q, ...(tier ? { tier } : {}) })}`); draw(); } catch (e) { area.replaceChildren(failed(e)); }
   };
   main.replaceChildren(
-    h("div", { class: "title-row" }, h("div", {}, h("h1", {}, "Archive"), head), h("button", { class: "btn primary", type: "button", onclick: addDialog }, "Add a record")),
+    h("div", { class: "title-row" }, h("div", {}, h("h1", {}, "Archive"), head), !DEMO && h("button", { class: "btn primary", type: "button", onclick: addDialog }, "Add a record")),
     act, counts, h("form", { class: "searchbar", role: "search", onsubmit: e => { e.preventDefault(); find(); } }, search, h("button", { class: "btn" }, "Search")), area);
   draw();
   const poll = async (wait = 0) => {
@@ -384,7 +416,7 @@ async function archive(live) {
     }
     if (wait < 10) setTimeout(() => live() && poll(wait + 1), 2000); // keeps watching ~20 s after things settle
   };
-  poll();
+  if (!DEMO) poll();
 }
 
 async function record(id, live) {
@@ -402,22 +434,22 @@ async function record(id, live) {
     try {
       const t = await api(`documents/${id}/tender`, { method: "POST" }), v = x => x ?? h("span", { class: "dash" }, "–");
       out.replaceChildren(h("section", { class: "panel pad" }, h("h2", {}, "Contract details"), h("p", { class: "sub" }, "Extracted by the language model. Check against the document before relying on it."),
-        h("dl", { class: "facts sub" }, [["Reference", t.tender_id], ["Title", t.title], ["Authority", t.authority], ["Operator", t.operator], ["Buses", t.bus_count?.toLocaleString("en-IN")],
+        h("dl", { class: "facts spaced" }, [["Reference", t.tender_id], ["Title", t.title], ["Authority", t.authority], ["Operator", t.operator], ["Buses", t.bus_count?.toLocaleString("en-IN")],
           ...Object.entries(t.dates).filter(x => x[1]).map(([k, x]) => [k.replace(/_/g, " ").replace(/^./, c => c.toUpperCase()), x])].flatMap(([k, x]) => [h("dt", {}, k), h("dd", {}, v(x))])),
-        t.driver_clauses.length > 0 && h("ol", { class: "notings" }, t.driver_clauses.map((c, i) => h("li", { class: "noting" }, h("span", { class: "margin" }, i + 1), h("div", { class: "body" }, h("p", {}, c)))))));
+        t.driver_clauses.length > 0 && h("h2", {}, "Driver clauses"), t.driver_clauses.length > 0 && h("ol", { class: "notings" }, t.driver_clauses.map((c, i) => h("li", { class: "noting" }, h("span", { class: "margin" }, i + 1), h("div", { class: "body" }, h("p", {}, c)))))));
     } catch (e) { out.replaceChildren(failed(e)); }
     extract.disabled = false; extract.textContent = "Extract contract details";
   } }, "Extract contract details");
   main.replaceChildren(
     h("p", { class: "sub" }, h("a", { class: "link", href: "#/archive" }, "Archive")),
     h("div", { class: "title-row" }, h("div", {}, h("h1", { class: d.title.length > 60 ? "long" : null }, d.title), h("p", { class: "sub" }, kind(TIER[d.tier]))),
-      h("div", { class: "actions" }, d.tier === "IN_OFFICIAL" && status.model && extract, h("a", { class: "btn primary", href: fileHref(id), target: "_blank" }, "Open archived copy"))),
+      h("div", { class: "actions" }, d.tier === "IN_OFFICIAL" && status.model && (!DEMO || d.tender) && extract, copyLink(id, null, d.url, "btn primary"))),
     h("div", { class: "stack" }, h("section", { class: "panel pad" }, h("dl", { class: "facts" },
       h("dt", {}, "Source"), h("dd", {}, d.url ? h("a", { class: "link", href: d.url, target: "_blank", rel: "noreferrer noopener" }, d.url) : d.label),
       h("dt", {}, "Archived"), h("dd", {}, day(d.fetched_at)),
       h("dt", {}, "Fingerprint"), h("dd", {}, `SHA-256 ${d.sha256}`),
       d.pages && [h("dt", {}, "Length"), h("dd", {}, plural(d.pages, "page"))])), out,
-      h("section", { class: "panel" }, h("header", {}, h("h2", {}, "Text"), h("p", { class: "meta" }, plural(d.passages, "passage"))), list), more));
+      h("section", { class: "panel" }, h("header", {}, h("h2", {}, "Text"), h("p", { class: "meta" }, DEMO ? "This demo includes only the pages its answers cite" : plural(d.passages, "passage"))), list), more));
 }
 
 // ---------- lookups ----------
@@ -462,7 +494,7 @@ function lookup(c, live) {
       return h("li", {}, h("span", { class: "k" }, f.name), h("span", { class: "v" + (no ? " no" : "") }, no ? v.slice(1, -1).replace(/^./, x => x.toUpperCase()) : v),
         no ? h("span") : copyBtn(bare(v), "Copy", "link"));
     }))),
-    c.open && h("div", { class: "step" }, h("h2", {}, "Save what you find"), note, dropZone(f => {
+    c.open && !DEMO && h("div", { class: "step" }, h("h2", {}, "Save what you find"), note, dropZone(f => {
       note.replaceChildren(h("p", { class: "notice" }, `Adding ${f.name}…`));
       send(f, c.folder, c.id).then(wait, e => note.replaceChildren(failed(e)));
     })));

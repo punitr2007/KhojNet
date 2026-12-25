@@ -108,6 +108,7 @@ label.lab { display: block; margin-bottom: 8px; font-weight: 500; }
 .noting > .body { padding: 16px 20px; }
 .noting + .noting > .body { border-top: 1px solid var(--rule); }
 .noting p { font-size: 16px; line-height: 25px; text-wrap: pretty; max-width: 68ch; }
+.noting p.warn { margin-top: 6px; font-size: 14px; line-height: 20px; color: var(--negative); }
 .sources { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-top: 8px; }
 .cite { max-width: 100%; padding: 2px 0; border: 0; background: none; font-size: 12px; line-height: 18px; color: var(--muted); cursor: pointer; text-align: left; text-decoration: underline; text-decoration-color: var(--control); text-underline-offset: 3px; }
 .cite:hover, .cite[aria-pressed="true"] { color: var(--text); text-decoration-color: currentColor; }
@@ -156,6 +157,8 @@ td .meta { display: block; margin-top: 2px; }
 .activity .how { flex: none; color: var(--muted); }
 .activity .failed { color: var(--negative); }
 .facts { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 8px 16px; }
+.facts.spaced { margin: 16px 0 24px; }
+summary { cursor: pointer; font-weight: 500; }
 .facts dt { color: var(--muted); }
 .facts dd { overflow-wrap: anywhere; }
 .pass-item { padding: 16px 20px; }
@@ -192,8 +195,8 @@ td .meta { display: block; margin-top: 2px; }
 .compose .row { display: grid; grid-template-columns: 190px 1fr 1fr; gap: 20px; margin: 18px 0 20px; align-items: start; }
 .examples h2 { margin: 0 0 12px; }
 .examples li { margin-top: 8px; }
-.examples button { width: 100%; padding: 12px 16px; border: 1px solid var(--border); border-radius: var(--radius); background: transparent; text-align: left; cursor: pointer; transition: background-color var(--t); }
-.examples button:hover { background: var(--surface); }
+.examples button, .examples .example { display: block; width: 100%; padding: 12px 16px; border: 1px solid var(--border); border-radius: var(--radius); background: transparent; text-align: left; cursor: pointer; transition: background-color var(--t); }
+.examples button:hover, .examples .example:hover { background: var(--surface); }
 .examples small { display: block; font-size: 12px; line-height: 18px; color: var(--muted); }
 .bar { height: 14px; margin: 6px 0; border-radius: 3px; background: var(--raised); }
 .w9 { width: 92%; } .w7 { width: 70%; } .w4 { width: 40%; }

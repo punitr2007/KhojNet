@@ -10,6 +10,9 @@ moment you save it.
 
 ![KhojNet web app: five cited findings about a bus concession agreement, with the exact clause highlighted beside them](docs/screenshot.webp)
 
+**[See the demo](https://punitr2007.github.io/KhojNet/)**: the real interface with recorded answers from official records.
+To ask your own questions, run it on your computer:
+
 ```bash
 uv run khojnet serve      # then open http://127.0.0.1:8790
 ```
@@ -70,7 +73,7 @@ its SHA-256 hash and fetch time, and every claim it makes carries a `[file#page]
   read as under"), that passage travels with it, so an old rule is reported as superseded and not as current.
 - **Disambiguation gate.** Quarantines homonyms and same-name police stations, with a human-readable reason for each.
 - **Grounded synthesis.** An LLM writes claims **only** from the retrieved evidence; any claim citing evidence that was
-  not supplied is dropped. Without an LLM it produces a deterministic extractive brief.
+  not supplied is dropped, and any number or time limit that is not on its cited page is flagged. Without an LLM it produces a deterministic extractive brief.
 - **Epistemic tags.** `official_record`, `press_report`, `allegation`, `foreign_reference`, `excluded_false_positive`.
   A claim is tagged with the *weakest* source it cites.
 - **RTI drafts.** Ready-to-file process questions under Section 6(1) of the RTI Act, filtered so they do not ask for
@@ -371,6 +374,8 @@ KhojNet/
 │   ├── server.py           # web app: local API, background jobs, drop-folder watcher
 │   ├── web/                # the web app itself (HTML, CSS, JavaScript, Geist font)
 │   └── mcp_server.py       # MCP server (stdio)
+├── demo/                   # recorded answers for the demo site (official records only)
+├── scripts/build_demo.py   # records them
 ├── tests/                  # unit + benchmark + privacy tests
 └── data/                   # gitignored — archive/, drop/, hitl/, models/, khojnet.db
 ```
@@ -387,7 +392,7 @@ Tier 1 list in `tiers.toml` and the corpus-based tests are skipped.
 
 ```bash
 uv run pytest -q
-# 39 passed in ~55 s (with the reference corpus; without it the corpus tests are skipped)
+# 42 passed in ~55 s (with the reference corpus; without it the corpus tests are skipped)
 ```
 
 | Suite | Covers |

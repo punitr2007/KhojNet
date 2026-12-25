@@ -1,0 +1,62 @@
+[
+{
+"id": 50,
+"label": "sources/official/dtc-concession-agreements-tcmsl-ecolife-ac-ebus-2023.pdf",
+"url": "https://dtc.delhi.gov.in/sites/default/files/DTC/circulars-orders/tcmsl_concession_agreement_100_ac_e-bus_1_2_1.pdf",
+"sha256": "2fe86d1f820d6a8b41d74e9be053c681fe95d01c4eb7a3662b38b0af8f1647e5",
+"fetched_at": "2026-12-23T07:58:11+00:00",
+"http_status": null,
+"tier": "IN_OFFICIAL",
+"doc_type": "pdf",
+"jurisdiction_state": "Delhi",
+"passages": 21,
+"pages": 215,
+"ocr": 1,
+"title": "DTC concession agreements TCMSL ecolife AC ebus 2023"
+},
+{
+"id": 33,
+"label": "https://transport.delhi.gov.in/sites/default/files/circulars-orders/permit_condition_for_stage_carriage_buses_dtc_cluster_and_private_buses_including_feeder_rtv_mini_midi_buses_15.03.2013.pdf",
+"url": "https://transport.delhi.gov.in/sites/default/files/circulars-orders/permit_condition_for_stage_carriage_buses_dtc_cluster_and_private_buses_including_feeder_rtv_mini_midi_buses_15.03.2013.pdf",
+"sha256": "71a9e6286556a9e0d3b17d6b44c1ca007c7bed360f4f08e6e5548beeee15246a",
+"fetched_at": "2026-12-23T06:45:06+00:00",
+"http_status": 200,
+"tier": "IN_OFFICIAL",
+"doc_type": "circular",
+"jurisdiction_state": "Delhi",
+"passages": 13,
+"pages": 10,
+"ocr": 1,
+"title": "Permit condition for stage carriage buses DTC cluster and private buses including feeder rtv mini midi buses 15.03.2013"
+},
+{
+"id": 32,
+"label": "https://dtc.delhi.gov.in/sites/default/files/volume_ii_dca_e_bus.pdf",
+"url": "https://dtc.delhi.gov.in/sites/default/files/volume_ii_dca_e_bus.pdf",
+"sha256": "6c30131a9f5bced0b65fbcc1767aab8dd217d52ecafe6436dba4a4cdbf53fc18",
+"fetched_at": "2026-12-23T06:43:40+00:00",
+"http_status": 200,
+"tier": "IN_OFFICIAL",
+"doc_type": "pdf",
+"jurisdiction_state": "Delhi",
+"passages": 16,
+"pages": 212,
+"ocr": 1,
+"title": "Volume ii DCA e bus"
+},
+{
+"id": 21,
+"label": "sources/official/transport-dept-permit-conditions.pdf",
+"url": null,
+"sha256": "7b75f9719683e35746ed7ead9eaedb3f613579e3a2d1d2dc3d0a777aec538248",
+"fetched_at": "2026-12-23T06:36:36+00:00",
+"http_status": null,
+"tier": "IN_OFFICIAL",
+"doc_type": "rules",
+"jurisdiction_state": "Delhi",
+"passages": 4,
+"pages": 9,
+"ocr": 0,
+"title": "Transport dept permit conditions"
+}
+]

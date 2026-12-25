@@ -1,0 +1,46 @@
+{
+"id": 21,
+"label": "sources/official/transport-dept-permit-conditions.pdf",
+"url": null,
+"sha256": "7b75f9719683e35746ed7ead9eaedb3f613579e3a2d1d2dc3d0a777aec538248",
+"fetched_at": "2026-12-23T06:36:36+00:00",
+"http_status": null,
+"tier": "IN_OFFICIAL",
+"doc_type": "rules",
+"jurisdiction_state": "Delhi",
+"passages": 4,
+"pages": 9,
+"ocr": 0,
+"title": "Transport dept permit conditions",
+"tender": false,
+"items": [
+{
+"id": 663,
+"page": 1,
+"section": "page 1",
+"text": "1 \n \n \nPERMIT CONDITIONS FOR STAGE CARRIAGE BUSES (DTC, \nCLUSTER AND PRIVATE BUSES INCLUDING FEEDER , RTV , \nMINI , MIDI BUSES \n(updated upto January 2013) \n \n(1) \nThe permits shall be subject to the conditions/provisions as laid \ndown in the Motor Vehicles Act, 1988 and rules made there under and \nalso subject to the conditions/directions laid down by the STA, Delhi \nfrom time to time. Further, terms and conditions of specific schemes \nwill be additional permit conditions for the permit granted under the \nparticular scheme.",
+"ocr": 0
+},
+{
+"id": 664,
+"page": 1,
+"section": "page 1",
+"text": "(2) \nThe bus shall be used only on the route specified in the permit or \nas changed from time to time by the STA in consideration of traffic \npattern, commuter patterns or other factors considered relevant. \n \n(3) \nThe operation of the permit shall commence from the date \nmentioned in the permit. \n(4) \nIt shall be ensured that buses valid on permit are plied by \nauthorized drivers holding commercial driving licence of the concerned \ncategory for at least 5 years. Further, the driver should hold Public \nService Vehicles (PSV) and badge issued by the Transport \nDepartment, Delhi.",
+"ocr": 0
+},
+{
+"id": 665,
+"page": 1,
+"section": "page 1",
+"text": "(5) \nThe buses on road shall not have any person of the permit \nholder other than a Driver and Conductor and no person including the \nconductor shall be on the stairs of a bus or hand outside the door of a \nbus. \n(6) \nPermit holder shall ensure that no driver is allowed to perform \nduty for more than eight hours in a day and second driver is engaged \nwhere buses ply more than eight hours. \n(7) \nPermit holder shall ensure that a conductor, having conductor \nlicence and P.S.V. Badge issued by the Transport Department, Delhi \nis employed on the bus.",
+"ocr": 0
+},
+{
+"id": 666,
+"page": 1,
+"section": "page 1",
+"text": "Badge issued by the Transport Department, Delhi \nis employed on the bus. \n(8) \nThe permit holder shall ply the bus as per approved time-table \nand on the assigned route. It shall be ensured that the trip is plied",
+"ocr": 0
+}
+]
+}

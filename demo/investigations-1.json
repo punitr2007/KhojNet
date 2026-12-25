@@ -1,0 +1,316 @@
+{
+"id": 1,
+"query": "What penalties and duties follow a fatal accident under the DTC e-bus concession agreement?",
+"state": "Delhi",
+"online": 0,
+"use_llm": 1,
+"status": "done",
+"stage": null,
+"created_at": "2026-12-25T14:01:34+00:00",
+"finished_at": "2026-12-25T14:01:48+00:00",
+"error": null,
+"result": {
+"query": "What penalties and duties follow a fatal accident under the DTC e-bus concession agreement?",
+"sections": [
+{
+"sub_query": {
+"kind": "rules",
+"text": "What penalties and duties follow a fatal accident under the DTC e-bus concession agreement? concession agreement tender operator electric bus",
+"anchors": {
+"states": [
+"Delhi"
+],
+"districts": [],
+"police_stations": [],
+"years": [],
+"statutes": [],
+"persons": [],
+"employers": [
+"DTC"
+]
+}
+},
+"stages": [
+"A:local"
+],
+"coverage": 0,
+"claims": [
+{
+"text": "In the event of an accident involving a fatality, the operator must provide a verbal intimation within 5 minutes of occurrence, followed by a written notice, to the relevant Government Instrumentalities and the Authority.",
+"citation_ids": [
+"C1511",
+"C2421"
+],
+"cites": [
+"[https://dtc.delhi.gov.in/sites/default/files/volume_ii_dca_e_bus.pdf#p45]",
+"[sources/official/dtc-concession-agreements-tcmsl-ecolife-ac-ebus-2023.pdf#p44]"
+],
+"tag": "official_record",
+"unverified": []
+},
+{
+"text": "For general accidents (not limited to fatalities), the operator must notify the relevant Government Instrumentalities and the Authority verbally within 1 hour, followed by a written notice.",
+"citation_ids": [
+"C1511",
+"C2421"
+],
+"cites": [
+"[https://dtc.delhi.gov.in/sites/default/files/volume_ii_dca_e_bus.pdf#p45]",
+"[sources/official/dtc-concession-agreements-tcmsl-ecolife-ac-ebus-2023.pdf#p44]"
+],
+"tag": "official_record",
+"unverified": []
+},
+{
+"text": "Where persons suffer injuries in an accident, the operator must coordinate with relevant Government Instrumentalities to ensure timely medical help and treatment.",
+"citation_ids": [
+"C1511",
+"C2421"
+],
+"cites": [
+"[https://dtc.delhi.gov.in/sites/default/files/volume_ii_dca_e_bus.pdf#p45]",
+"[sources/official/dtc-concession-agreements-tcmsl-ecolife-ac-ebus-2023.pdf#p44]"
+],
+"tag": "official_record",
+"unverified": []
+},
+{
+"text": "The operator is liable for damages to the bus from accidents and must undertake repair and rectification so the bus conforms to specifications and standards to the satisfaction of the Authority.",
+"citation_ids": [
+"C2420",
+"C1510"
+],
+"cites": [
+"[sources/official/dtc-concession-agreements-tcmsl-ecolife-ac-ebus-2023.pdf#p43]",
+"[https://dtc.delhi.gov.in/sites/default/files/volume_ii_dca_e_bus.pdf#p44]"
+],
+"tag": "official_record",
+"unverified": []
+},
+{
+"text": "If an accident leads to the complete destruction of a bus rendering it inoperable and unrepairable, the operator must replace it with a new bus of a make and model meeting specifications and standards acceptable to the Authority for the remainder of the contract period.",
+"citation_ids": [
+"C1511",
+"C2421"
+],
+"cites": [
+"[https://dtc.delhi.gov.in/sites/default/files/volume_ii_dca_e_bus.pdf#p45]",
+"[sources/official/dtc-concession-agreements-tcmsl-ecolife-ac-ebus-2023.pdf#p44]"
+],
+"tag": "official_record",
+"unverified": []
+},
+{
+"text": "The operator agrees that the Authority is not responsible for liabilities arising from civil or criminal proceedings instituted by affected parties from bus accidents, and the operator must keep the Authority indemnified against third-party claims.",
+"citation_ids": [
+"C1511",
+"C2421"
+],
+"cites": [
+"[https://dtc.delhi.gov.in/sites/default/files/volume_ii_dca_e_bus.pdf#p45]",
+"[sources/official/dtc-concession-agreements-tcmsl-ecolife-ac-ebus-2023.pdf#p44]"
+],
+"tag": "official_record",
+"unverified": []
+},
+{
+"text": "Under the concession agreement's penalty provisions, if a driver commits a fatal accident, a penalty of Rs. 10,000 is applied and the operator must change the driver before the next working day.",
+"citation_ids": [
+"C1889"
+],
+"cites": [
+"[https://dtc.delhi.gov.in/sites/default/files/volume_ii_dca_e_bus.pdf#p159]"
+],
+"tag": "official_record",
+"unverified": []
+}
+],
+"gaps": [
+"What specific compensation amounts or formulas apply to victims or families in the event of a fatal accident beyond third-party insurance and indemnification.",
+"Whether permit cancellation or suspension rules apply to e-bus concessionaires upon the occurrence of a fatal accident."
+],
+"mode": "llm",
+"evidence": [
+{
+"id": "C1511",
+"cite": "[https://dtc.delhi.gov.in/sites/default/files/volume_ii_dca_e_bus.pdf#p45]",
+"tag": "official_record",
+"text": "Authority.\n13.11.2 The Operator agrees that the Authority shall not be responsible for any liability arising out of \nany civil or criminal proceedings instituted by affected parties, as a result of such accident of \nthe Bus and the Operator agrees that it shall keep the Authority indemnified against any third- \nparty claims arising from such accidents.\n13.11.3 The Operator shall notify the relevant Government Instrumentalities and the Authority of any \naccidents verbally, within 1 (one) hour of its occurrence followed by a written notice and in \nthe event, such accident involves any fatality, the Operator shall intimate such accident \nverbally within 5 (five) minutes of the occurrence of such accident, followed by a written \nnotice. Where any persons involved in the accident have suffered injuries, the Operator shall \nco-ordinate with the relevant Government Instrumentalities to ensure timely medical help and \ntreatment. The Authority shall provide reasonable assistance support to the Operator on best \nefforts basis.\n13.11.4 In the event of an accident of a Bus leading to its complete destruction, such that the Bus \ncannot be repaired and operated in normal circumstances, and is rendered inoperable, the \nOperator shall replace such damaged Bus with a new Bus of such make and model which \nmeets the Specifications and Standards and as acceptable to the Authority. The Operator \nagrees that any Bus brought as a replacement to a damaged Bus in accordance with this \nClause 13.11.4 shall be used in the Service for the remaining Contract Period.\n45",
+"doc_id": 32,
+"title": "Volume ii DCA e bus",
+"page": 45,
+"url": "https://dtc.delhi.gov.in/sites/default/files/volume_ii_dca_e_bus.pdf",
+"match": "Authority.\n13.11.2 The Operator agrees that the Authority shall not be responsible for any liability arising out of \nany civil or criminal proceedings instituted by affected parties, as a result of such accident of \nthe Bus and the Operator agrees that it shall keep the Authority indemnified against any third- \nparty claims arising from such accidents.\n13.11.3 The Operator shall notify the relevant Government Instrumentalities and the Authority of any \naccidents verbally, within 1 (one) hour of its occurrence followed by a written notice and in \nthe event, such accident involves any fatality, the Operator shall intimate such accident \nverbally within 5 (five) minutes of the occurrence of such accident, followed by a written \nnotice. Where any persons involved in the accident have suffered injuries, the Operator shall \nco-ordinate with the relevant Government Instrumentalities to ensure timely medical help and \ntreatment. The Authority shall provide reasonable assistance support to the Operator on best \nefforts basis."
+},
+{
+"id": "C2421",
+"cite": "[sources/official/dtc-concession-agreements-tcmsl-ecolife-ac-ebus-2023.pdf#p44]",
+"tag": "official_record",
+"text": "“Yc-\n13.11.2 The Operator agrees that the Authority shall not be responsible for any liability arising out of\nany civil or criminal proceedings instituted by affected parties, as a result of such accident of\nthe Bus and the Operator agrees that it shall keep the Authority indemnified against any third-\nparty claims arising from such accidents.\n13.11.3 The Operator shall notify the relevant Government Instrumentalities and the Authority of any\naccidents verbally. within\n1 (one) hour of its occurrence followed by a written notice and in\nthe event, such accident involves any\nfatality, the Operator shall intimate such accident\nverbally within 5 (five) minutes of the occurrence of such accident, followed by a written\nnotice. Where any persons involved in the accident have suffered injuries, the Operator shall\nco-ordinate with the relevant Government Instrumentalities to ensure timely medical help and\ntreatment. The Authority shall provide reasonable assistance support to the Operator on best\nefforts basis.\n13.11.4 In the event of an accident of a Bus leading to its complete destruction, such that the Bus\ncannot be repaired and operated in normal circumstances. and is rendered inoperable, the\nOperator shall replace such damaged Bus with a new Bus of such make and model which\nmeets the Specifications and Standards and as acceptable to the Authority. The Operator\nagrees that any Bus brought as a replacement to a damaged Bus in accordance with this\nClause 13.11.4 shall be used in the Service for the remaining Contract Period.\na\n(Sf AQ 12 a\nWW he ली%,\nStratenic Businsss\nUnit\nDeni\nT\nz=hort Carparatien\n44",
+"doc_id": 50,
+"title": "DTC concession agreements TCMSL ecolife AC ebus 2023",
+"page": 44,
+"url": "https://dtc.delhi.gov.in/sites/default/files/DTC/circulars-orders/tcmsl_concession_agreement_100_ac_e-bus_1_2_1.pdf",
+"match": "“Yc-\n13.11.2 The Operator agrees that the Authority shall not be responsible for any liability arising out of\nany civil or criminal proceedings instituted by affected parties, as a result of such accident of\nthe Bus and the Operator agrees that it shall keep the Authority indemnified against any third-\nparty claims arising from such accidents.\n13.11.3 The Operator shall notify the relevant Government Instrumentalities and the Authority of any\naccidents verbally. within\n1 (one) hour of its occurrence followed by a written notice and in\nthe event, such accident involves any\nfatality, the Operator shall intimate such accident\nverbally within 5 (five) minutes of the occurrence of such accident, followed by a written\nnotice. Where any persons involved in the accident have suffered injuries, the Operator shall\nco-ordinate with the relevant Government Instrumentalities to ensure timely medical help and\ntreatment. The Authority shall provide reasonable assistance support to the Operator on best\nefforts basis.\n13.11.4 In the event of an accident of a Bus leading to its complete destruction, such that the Bus\ncannot be repaired and operated in normal circumstances."
+},
+{
+"id": "C2420",
+"cite": "[sources/official/dtc-concession-agreements-tcmsl-ecolife-ac-ebus-2023.pdf#p43]",
+"tag": "official_record",
+"text": "commencement of Services, in accordance with the provisions of Schedule -G and shall\ncomply with timelines specified therein. The operator agrees that the Buses shall include\nthe same specifications and standards as the approved Prototype provided in this Article 13.\n13.9\nDelay in Procurement\n13.9.1\nIn the event the Operator is unable to procure any Bus as per this Article 13, for reasons not\nattributable to the Authority or due to a Force Majeure Event, the Operator shall pay Damages\nat the rate of Rs. 2500/- per bus per day for first thirty days of delay in the delivery ofBus and\nRs. 5000/- per bus per day after thirty days of delay in the delivery of Bus (whose procurement\nis delayed) till the date of procurement ofsuch Bus.\n13.9.2\nIf the procurement of any Bus is delayed by a period exceeding 60 (sixty) days as provided in\nthe Procurement Schedule or if the Damages payable by the Operator for such delay in\nprocurement of Buses amounts to 5% (percent) of the cost of each bus (as per Clause 1.2.6 of\nVol-I of RFP), notwithstanding anything provided in this Agreement,\nit shall be regarded\nas an Operator Event of Default.\n13.9.3 The Damages payable by the Operator shall become due and payable within 7 (seven) days of\nreceipt of notice in this regard from the Authority.\n13.10\nReadiness for Commencement of Service\n13.10.1 The Operator agrees that it shall undertake such activities as required under Applicable Law,\nApplicable Permits and Good Industry Practice for achieving Readiness for Commencement\nof Services. Without limiting the generality of the foregoing, the such activities shall include:\n(a)\nJoint inspection of Buses with the Authority:\n(b)\nCertificate of Registration;\n(c)\nCertificate of Fitness;\n(d)\nPayment of taxes;\n(e)\nInsurance of Buses as specified in Article 25; and\n(f)\nAny other readiness related activity to ensure roadworthiness ofthe Buses.\n13.10.2 The Operator shall achieve Readiness for Commencement of Service for each Lot of Buses\nprocured by it in accordance with Article 14, no later than 30 (thirty) days from the date of\nprocurement of such Lot of Buses, or any extended period as may be agreed upon by the\nParties.\n13.11\nDamage due to accident\n13.11.1 The Operator shall be liable for any damagees\nthe Bus\non\nacgbunt of accidents. The\nOperator agrees that it shall undertake repair and rectificatio\nsuch damaged Bus such\nG&>\nदरthat the Bus conforms to the Specifications and 518\n5, to the satisfaction of the\n&\n,\nAuthority.\n=\n३६६\n5\n0,\nदि\nngs\n43",
+"doc_id": 50,
+"title": "DTC concession agreements TCMSL ecolife AC ebus 2023",
+"page": 43,
+"url": "https://dtc.delhi.gov.in/sites/default/files/DTC/circulars-orders/tcmsl_concession_agreement_100_ac_e-bus_1_2_1.pdf",
+"match": "13.11\nDamage due to accident\n13.11.1 The Operator shall be liable for any damagees\nthe Bus\non\nacgbunt of accidents. The\nOperator agrees that it shall undertake repair and rectificatio\nsuch damaged Bus such\nG&>\nदरthat the Bus conforms to the Specifications and 518\n5, to the satisfaction of the\n&\n,\nAuthority.\n=\n३६६\n5\n0,\nदि\nngs\n43"
+},
+{
+"id": "C1510",
+"cite": "[https://dtc.delhi.gov.in/sites/default/files/volume_ii_dca_e_bus.pdf#p44]",
+"tag": "official_record",
+"text": "13.8\nProcurement of Buses\nUpon approval of the Prototype Bus in accordance with the provision of Clause 13.7, the \noperator shall procure the remaining Buses which shall include readiness of Buses for \ncommencement of Services, in accordance with the provisions of Schedule -G and shall \ncomply with timelines specified therein. The operator agrees that the Buses shall include \nthe same specifications and standards as the approved Prototype provided in this Article 13.\n13.9 \nDelay in Procurement\n13.9.1 In the event the Operator is unable to procure any Bus as per this Article 13, for reasons not \nattributable to the Authority or due to a Force Majeure Event, the Operator shall pay Damages \nat the rate of 0.1 % of the Performance Security per Bus for each day of delay for each Bus \n(whose procurement is delayed) till the date of procurement of such Bus.\n13.9.2 If the procurement of any Bus is delayed by a period exceeding 60 (sixty) days as provided \nin the Procurement Schedule or if the Damages payable by the Operator for such delay in \nprocurement of Buses amounts to 10% (percent) of the Performance Security, notwithstanding \nanything provided in this Agreement, it shall be regarded as an Operator Event of Default.\n13.9.3 The Damages payable by the Operator shall become due and payable within 7 (seven) days of \nreceipt of notice in this regard from the Authority.\n13.10 \nReadiness for Commencement of Service\n13.10.1 The Operator agrees that it shall undertake such activities as required under Applicable Law, \nApplicable Permits and Good Industry Practice for achieving Readiness for Commencement \nof Services. Without limiting the generality of the foregoing, the such activities shall include:\n(a) \nJoint inspection of Buses with the Authority;\n(b) \nCertificate of Registration;\n(c) \nCertificate of Fitness;\n(d) \nPayment of taxes;\n(e) \nInsurance of Buses as specified in Article 25; and\n(f) \nAny other readiness related activity to ensure roadworthiness of the Buses.\n13.10.2 The Operator shall achieve Readiness for Commencement of Service for each Lot of Buses \nprocured by it in accordance with Article 14, no later than 30 (thirty) days from the date of \nprocurement of such Lot of Buses, or any extended period as may be agreed upon by the \nParties.\n13.11 \nDamage due to accident\n13.11.1 The Operator shall be liable for any damage to the Bus on account of accidents. The \nOperator agrees that it shall undertake repair and rectification of such damaged Bus such \nthat the Bus conforms to the Specifications and Standards, to the satisfaction of the\n44",
+"doc_id": 32,
+"title": "Volume ii DCA e bus",
+"page": 44,
+"url": "https://dtc.delhi.gov.in/sites/default/files/volume_ii_dca_e_bus.pdf",
+"match": "13.11 \nDamage due to accident\n13.11.1 The Operator shall be liable for any damage to the Bus on account of accidents. The \nOperator agrees that it shall undertake repair and rectification of such damaged Bus such \nthat the Bus conforms to the Specifications and Standards, to the satisfaction of the\n44"
+},
+{
+"id": "C1889",
+"cite": "[https://dtc.delhi.gov.in/sites/default/files/volume_ii_dca_e_bus.pdf#p159]",
+"tag": "official_record",
+"text": "Annex - I \nPenalty\nBus Operation - Penalty shall be applied per incident\nSl. No.\nIncidents\nPenalty (In Rs.)\n1.\nOperator not responding to more than 3 consecutive \ndirections sent by Authority\n500\n2.\nDriver Not stopping at Station designated as per \nOperating Plan unless authorized by Authority\n200\n3.\nDriver Stopping at Station not designated as per \nOperating Plan unless authorized by Authority\n200\n4.\nChanging bus route without authorization of Authority\n2,000\n5.\nUse of electronic equipment like Radio or Music \nsystem unless authorized by Authority\n1,000\n6.\nUse of Cell phone by Driver while driving\n2,000\n7.\nDriver not wearing clean uniform as Approved by \nAuthority\n100\n8.\nDriver in drunken state\n3,000\n9.\nMisbehaviour by driver with Authority officials\n2,000\n10.\nCausing accident due to irresponsible driving\n3,000\n11.\nDriving above speed limit set by Authority\n2,000\n12.\nDeliberate non adherence of the schedule timings \nincluding late running\n1,000\n13.\nDriver committing fatal accident\n10,000 &\n(Operator should change the \ndriver before next working \nday)\n14.\nInsurance Policy not in force\n10,000\n(liable \nfor \ntermination \nof \nagreement)\n15.\nDamage to the any vehicle tracking equipment or \nany Intelligent\nTransit \nManagement \nSystem \ninstalled \nby \nAuthority/Operator\n2,000\n159",
+"doc_id": 32,
+"title": "Volume ii DCA e bus",
+"page": 159,
+"url": "https://dtc.delhi.gov.in/sites/default/files/volume_ii_dca_e_bus.pdf",
+"match": "Annex - I \nPenalty\nBus Operation - Penalty shall be applied per incident\nSl. No.\nIncidents\nPenalty (In Rs.)\n1.\nOperator not responding to more than 3 consecutive \ndirections sent by Authority\n500\n2.\nDriver Not stopping at Station designated as per \nOperating Plan unless authorized by Authority\n200\n3.\nDriver Stopping at Station not designated as per \nOperating Plan unless authorized by Authority\n200\n4.\nChanging bus route without authorization of Authority\n2,000\n5.\nUse of electronic equipment like Radio or Music \nsystem unless authorized by Authority\n1,000"
+}
+],
+"excluded_false_positives": [],
+"records_used": [
+{
+"cite": "[sources/official/dtc-concession-agreements-tcmsl-ecolife-ac-ebus-2023.pdf#p24]",
+"doc_id": 50,
+"title": "DTC concession agreements TCMSL ecolife AC ebus 2023",
+"tag": "official_record",
+"checks": [
+{
+"anchor": "state",
+"asked": [
+"Delhi"
+],
+"found": [
+"Bihar",
+"Delhi",
+"Maharashtra"
+],
+"match": true
+},
+{
+"anchor": "employer",
+"asked": [
+"DTC"
+],
+"found": [
+"DTC"
+],
+"match": true
+}
+]
+},
+{
+"cite": "[https://transport.delhi.gov.in/sites/default/files/circulars-orders/permit_condition_for_stage_carriage_buses_dtc_cluster_and_private_buses_including_feeder_rtv_mini_midi_buses_15.03.2013.pdf#p8]",
+"doc_id": 33,
+"title": "Permit condition for stage carriage buses DTC cluster and private buses including feeder rtv mini midi buses 15.03.2013",
+"tag": "official_record",
+"checks": [
+{
+"anchor": "state",
+"asked": [
+"Delhi"
+],
+"found": [
+"Delhi"
+],
+"match": true
+},
+{
+"anchor": "employer",
+"asked": [
+"DTC"
+],
+"found": [
+"DIMTS",
+"DTC",
+"STA"
+],
+"match": true
+}
+]
+},
+{
+"cite": "[sources/official/transport-dept-permit-conditions.pdf#p7]",
+"doc_id": 21,
+"title": "Transport dept permit conditions",
+"tag": "official_record",
+"checks": [
+{
+"anchor": "state",
+"asked": [
+"Delhi"
+],
+"found": [
+"Delhi"
+],
+"match": true
+},
+{
+"anchor": "employer",
+"asked": [
+"DTC"
+],
+"found": [
+"DTC",
+"STA"
+],
+"match": true
+}
+]
+},
+{
+"cite": "[https://dtc.delhi.gov.in/sites/default/files/volume_ii_dca_e_bus.pdf#p45]",
+"doc_id": 32,
+"title": "Volume ii DCA e bus",
+"tag": "official_record",
+"checks": [
+{
+"anchor": "state",
+"asked": [
+"Delhi"
+],
+"found": [
+"Delhi"
+],
+"match": true
+},
+{
+"anchor": "employer",
+"asked": [
+"DTC"
+],
+"found": [
+"DTC"
+],
+"match": true
+}
+]
+}
+],
+"hitl_cards": [],
+"fetched": [],
+"rti": []
+}
+]
+}
+}

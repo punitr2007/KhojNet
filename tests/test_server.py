@@ -2,6 +2,7 @@
 
 import time
 
+import httpx
 import numpy as np
 import pytest
 from starlette.testclient import TestClient
@@ -72,6 +73,26 @@ def test_evidence_carries_the_whole_page(client):
             db.execute("INSERT INTO chunks (id, doc_id, page, section, text, source_tier, anchors_json) VALUES (?,1,159,'page 159',?,'IN_OFFICIAL','{}')", (i, t))
     pages = store.whole_pages(db, [store._hit(db, 2), store._hit(db, 1)])
     assert [p["text"] for p in pages] == ["Annex I. Penalty per incident. Fatal accident 10,000 and change the driver"]
+
+
+def test_one_empty_pdf_does_not_end_an_investigation(client):
+    from khojnet import acquire
+    c = httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(
+        200, headers={"content-type": "application/pdf"}, content=b"" if "empty" in str(r.url) else b"not a pdf")))
+    for u in ("https://example.org/empty.pdf", "https://example.org/broken.pdf"):
+        assert acquire.fetch(store.connect(), u, client=c)["state"] == "unreadable"
+
+
+def test_discovery_drops_junk_and_mirrored_links(monkeypatch):
+    batches = [[{"href": "/go/v1/abc"}],
+               [{"href": "https://cag.gov.in/a/121774"}, {"href": "https://cag.gov.in/b/121774"},
+                {"href": "https://elsewhere.com/x"}, {"href": "https://cag.gov.in/report.pdf"}]]
+
+    class Fake:
+        def text(self, *a, **k):
+            return batches.pop(0)
+    monkeypatch.setattr("ddgs.DDGS", Fake)
+    assert router.discover("q", ["cag.gov.in"]) == ["https://cag.gov.in/report.pdf", "https://cag.gov.in/a/121774"]
 
 
 def test_unreadable_file_is_set_aside_once(client, tmp_path):

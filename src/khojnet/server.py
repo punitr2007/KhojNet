@@ -190,7 +190,8 @@ def _public_url(url: str) -> str:
     return url
 
 
-FETCH_WORDS = {"blocked": "The site refused automated access. Do this one by hand.",
+FETCH_WORDS = {"unreadable": "The file is empty or damaged.",
+               "blocked": "The site refused automated access. Do this one by hand.",
                "captcha": "This portal needs a person. Do this one by hand.",
                "js_shell": "The page only works interactively. Do this one by hand.",
                "not_found": "Page not found, and no archived copy exists."}

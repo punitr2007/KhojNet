@@ -81,6 +81,14 @@ def test_grounding():
     assert claims[1]["tag"] == "allegation"  # weakest cited source wins
 
 
+def test_figures_missing_from_the_cited_page_are_flagged():
+    page = "verbally, within 1 (one) hour of its occurrence ... within 5 (five) minutes. Penalty 10,000. Licence for 03 years."
+    assert synth.unverified_figures("must notify within one minute", page) == ["1 minute"]
+    assert synth.unverified_figures("within one hour, or 5 minutes if fatal; Rs. 10,000; three years", page) == []
+    assert synth.unverified_figures("10th pass and 1 month", "minimum tenth standard; minimum of01 month training") == []
+    assert synth.unverified_figures("a penalty of Rs 25,000", page) == ["25000"]
+
+
 def test_llm_failure_falls_back_to_extractive():
     class Boom:
         class chat:

@@ -1,0 +1,74 @@
+[
+{
+"id": "ee7ef14852",
+"portal": "eCourts Services → Case Status → FIR Number / Party Name",
+"url": "https://services.ecourts.gov.in/",
+"reason": "no matching official record in the archive",
+"fields": [
+{
+"name": "State",
+"value": "Delhi"
+},
+{
+"name": "District",
+"value": "North"
+},
+{
+"name": "Court Complex",
+"value": "Tis Hazari (or Rohini)"
+},
+{
+"name": "Police Station (FIR tab)",
+"value": "Kotwali"
+},
+{
+"name": "FIR Year / Case Year",
+"value": "2019"
+},
+{
+"name": "Party Name",
+"value": "(unknown)"
+},
+{
+"name": "Case type",
+"value": "Criminal (MM) / MACT"
+}
+],
+"folder": "court",
+"open": true,
+"status": "open",
+"created": 1798207315.0331113
+},
+{
+"id": "0d71900c85",
+"portal": "Delhi Police → Citizen Services → View FIR",
+"url": "https://delhipolice.gov.in/",
+"reason": "no matching official record in the archive",
+"fields": [
+{
+"name": "District",
+"value": "North"
+},
+{
+"name": "Police Station",
+"value": "Kotwali"
+},
+{
+"name": "Year",
+"value": "2019"
+},
+{
+"name": "FIR No.",
+"value": "(if known; otherwise list all FIRs for the year and filter by sections)"
+},
+{
+"name": "Sections to look for",
+"value": "BNS 106, BNS 125(a), BNS 125(b), BNS 281, IPC 279, IPC 304A, IPC 337, IPC 338 (IPC before 1 Jul 2024, BNS after)"
+}
+],
+"folder": "court",
+"open": true,
+"status": "open",
+"created": 1798207315.0281925
+}
+]

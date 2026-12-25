@@ -109,7 +109,7 @@ def plan(db: sqlite3.Connection, sub: SubQuery, *, online: bool = False, filters
                                     ("D:tier3", "foreign and archive sources", config.tiers()["tier3"]["domains"])):
             stages.append(name)
             progress(f"Searching {what}")
-            for url in discover(sub.text, domains):
+            for url in discover(sub.question or sub.text, domains):
                 progress(f"Reading {config.host(url)}")
                 fetched.append(acquire.fetch(db, url, anchors=sub.anchors))
             kept, excluded = stage_a()
@@ -132,13 +132,20 @@ def discover(text: str, domains: list[str], max_results: int = 5) -> list[str]:
     from ddgs import DDGS
 
     q = re.sub(r"\s+", " ", text)[:200] + " (" + " OR ".join(f"site:{d}" for d in domains) + ")"
-    try:
-        res = DDGS().text(q, region="in-en", max_results=max_results)
-    except Exception as e:
-        log.warning("ddgs failed: %s", type(e).__name__)
-        return []
-    urls = [r["href"] for r in res if r.get("href")]
-    return sorted(urls, key=lambda u: not u.lower().endswith(".pdf"))
+    for _ in range(3):  # ddgs rotates engines, and one of them sometimes returns only relative "/go/..." links
+        try:
+            res = DDGS().text(q, region="in-en", max_results=max_results * 2)
+        except Exception as e:
+            log.warning("ddgs failed: %s", type(e).__name__)
+            continue
+        found: dict[str, str] = {}
+        for r in res:
+            u = r.get("href") or ""
+            if u.startswith(("http://", "https://")) and any(config.host(u) == d or config.host(u).endswith("." + d) for d in domains):
+                found.setdefault(u.rstrip("/").rsplit("/", 1)[-1], u)  # one report is often mirrored on several paths
+        if found:
+            return sorted(found.values(), key=lambda u: not u.lower().endswith(".pdf"))[:max_results]
+    return []
 
 
 def investigate(db: sqlite3.Connection, query: str, *, state: str | None = None, online: bool = False,

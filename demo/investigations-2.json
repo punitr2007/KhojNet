@@ -1,0 +1,288 @@
+{
+"id": 2,
+"query": "What licence, badge and training must a bus driver have under the permit conditions and the concession agreement?",
+"state": "Delhi",
+"online": 0,
+"use_llm": 1,
+"status": "done",
+"stage": null,
+"created_at": "2026-12-25T14:01:48+00:00",
+"finished_at": "2026-12-25T14:01:53+00:00",
+"error": null,
+"result": {
+"query": "What licence, badge and training must a bus driver have under the permit conditions and the concession agreement?",
+"sections": [
+{
+"sub_query": {
+"kind": "rules",
+"text": "What licence, badge and training must a bus driver have under the permit conditions and the concession agreement? driver licence experience years PSV badge eligibility verification training concession agreement tender operator electric bus",
+"anchors": {
+"states": [
+"Delhi"
+],
+"districts": [],
+"police_stations": [],
+"years": [],
+"statutes": [],
+"persons": [],
+"employers": []
+}
+},
+"stages": [
+"A:local"
+],
+"coverage": 9,
+"claims": [
+{
+"text": "Under the stage carriage permit conditions, buses must be operated by authorized drivers holding a Heavy Motor Vehicle (HMV) category driving license for at least 3 years, along with a Public Service Vehicle (PSV) Badge issued by the licensing authority, Transport Department, GNCTD.",
+"citation_ids": [
+"C2097"
+],
+"cites": [
+"[https://transport.delhi.gov.in/sites/default/files/circulars-orders/permit_condition_for_stage_carriage_buses_dtc_cluster_and_private_buses_including_feeder_rtv_mini_midi_buses_15.03.2013.pdf#p1]"
+],
+"tag": "official_record",
+"unverified": []
+},
+{
+"text": "The older permit condition requiring a commercial driving license for at least 5 years is superseded by the revised requirement of holding an HMV category driving license for at least 3 years.",
+"citation_ids": [
+"C665",
+"C2097",
+"C2107"
+],
+"cites": [
+"[sources/official/transport-dept-permit-conditions.pdf#p1]",
+"[https://transport.delhi.gov.in/sites/default/files/circulars-orders/permit_condition_for_stage_carriage_buses_dtc_cluster_and_private_buses_including_feeder_rtv_mini_midi_buses_15.03.2013.pdf#p1]",
+"[https://transport.delhi.gov.in/sites/default/files/circulars-orders/permit_condition_for_stage_carriage_buses_dtc_cluster_and_private_buses_including_feeder_rtv_mini_midi_buses_15.03.2013.pdf#p2]"
+],
+"tag": "official_record",
+"unverified": []
+},
+{
+"text": "For female drivers holding an HMV category license, the 3-year experience requirement does not apply; however, the concessionaire must ensure they complete a minimum of 1 month of driving training for competence and a skill test at the Burari or Loni Road driving training institute, followed by 2 months of training and skill test certification from DTC before road operation.",
+"citation_ids": [
+"C2097"
+],
+"cites": [
+"[https://transport.delhi.gov.in/sites/default/files/circulars-orders/permit_condition_for_stage_carriage_buses_dtc_cluster_and_private_buses_including_feeder_rtv_mini_midi_buses_15.03.2013.pdf#p1]"
+],
+"tag": "official_record",
+"unverified": []
+},
+{
+"text": "For male drivers, the operator/DTC must ensure mandatory training is carried out by DTC for a stipulated period before allowing them to operate on the road, and existing cluster drivers must undergo periodic training at par with DTC drivers.",
+"citation_ids": [
+"C2097"
+],
+"cites": [
+"[https://transport.delhi.gov.in/sites/default/files/circulars-orders/permit_condition_for_stage_carriage_buses_dtc_cluster_and_private_buses_including_feeder_rtv_mini_midi_buses_15.03.2013.pdf#p1]"
+],
+"tag": "official_record",
+"unverified": []
+},
+{
+"text": "Minimum educational qualifications for drivers have been omitted subject to drivers identifying and understanding various road-discipline signs under Motor Vehicle Rule 1989.",
+"citation_ids": [
+"C2097"
+],
+"cites": [
+"[https://transport.delhi.gov.in/sites/default/files/circulars-orders/permit_condition_for_stage_carriage_buses_dtc_cluster_and_private_buses_including_feeder_rtv_mini_midi_buses_15.03.2013.pdf#p1]"
+],
+"tag": "official_record",
+"unverified": []
+},
+{
+"text": "Under the concession agreement, the operator must ensure drivers hold a valid driving license in accordance with applicable laws for at least 3 years preceding employment, possess minimum 10th standard qualifications, have a PSV badge issued by the Transport Department GNCTD, and possess at least 3 years of experience driving heavy transport vehicles in India.",
+"citation_ids": [
+"C2980",
+"C2027"
+],
+"cites": [
+"[sources/official/dtc-concession-agreements-tcmsl-ecolife-ac-ebus-2023.pdf#p188]",
+"[https://dtc.delhi.gov.in/sites/default/files/volume_ii_dca_e_bus.pdf#p197]"
+],
+"tag": "official_record",
+"unverified": []
+},
+{
+"text": "The concession agreement further requires that drivers must not drive heavy transport vehicles beyond age 60, must not be blacklisted or have pending cases related to fatal accidents, unpaid traffic fines, or license suspension in the past 3 years, and must meet medical fitness standards and Central Motor Vehicle Rules, 1989.",
+"citation_ids": [
+"C2980",
+"C2027"
+],
+"cites": [
+"[sources/official/dtc-concession-agreements-tcmsl-ecolife-ac-ebus-2023.pdf#p188]",
+"[https://dtc.delhi.gov.in/sites/default/files/volume_ii_dca_e_bus.pdf#p197]"
+],
+"tag": "official_record",
+"unverified": []
+},
+{
+"text": "The concession agreement obligates the operator to ensure personnel are properly trained, provide a combination of classroom and behind-the-wheel instruction prior to engagement, and supply refresher training from time to time.",
+"citation_ids": [
+"C2350"
+],
+"cites": [
+"[sources/official/dtc-concession-agreements-tcmsl-ecolife-ac-ebus-2023.pdf#p27]"
+],
+"tag": "official_record",
+"unverified": []
+}
+],
+"gaps": [
+"Exact operational details of the refresher training frequency beyond the general mandate in clause 23.2 are not fully detailed in the provided text."
+],
+"mode": "llm",
+"evidence": [
+{
+"id": "C2097",
+"cite": "[https://transport.delhi.gov.in/sites/default/files/circulars-orders/permit_condition_for_stage_carriage_buses_dtc_cluster_and_private_buses_including_feeder_rtv_mini_midi_buses_15.03.2013.pdf#p1]",
+"tag": "official_record",
+"text": "GOVERNMENT OF NATIOPNAL CAPITAL TERRITORY OF DELHI\nTRANSPROT DEPARTMENT: STATE TRANSPORT AUTHORITY\n5/9 UNDER HILL ROAD,\nDELHI-110054.\n।\n2\n|\nfod 14-08-202\nSEALपरJagan\nCIRCULAR\nडी\n2\nIn partial modification ofthe additional permit conditions for stage carriage buses (DTC, Cluster\nand Private Buses including Feeder, RTV, Mini, Midi Buses) updated on 15.03.2013 (copy attached)\nare hereby partially modificd/rovised ns mentioned below:\nThe Clanse-4 of the permit condition shall he reac #8 BEEZ\nshall be read as under:-\n(4)\n॥shall be ensured that the buses with valid permit shall be operated by authorized drivers\nholding HMV category driving license for at least 03 years along with the public service\nvehicle (PSV) Badge duly issued by the licensing authority, Transport Department,\nGNCTD.\nहै\nThe following new conditions have been inserted in the said conditions:\n(4.1) The condition as reflected in case of male driver in condition 4 with respect to holding of\ndriving license for at least 03 years shall not apply in case of women driver holding the\nHIMV category license.\n(4.2) The DTC/Cluster (Concessionaire) while appointing female driver shall ensure that the\ndriver must hold minimum of01 month driving training towards competence to drive the\nbus including the skill test as conducted by either driving training institute Burari or IDTR,\nLoni Road.\n(4.3) The DTC/Concessionaire after appointing female driver shall ensure that the driver must\nundergo the two months driving training followed by and skill test certification from DTC\nbefore allowing them to operate on road.\n(4.4) The DTC/Concessionaire after appointing male driver also shall ensure that the training for\ndrivers as mandatory shall be carried out from DTC for the period as stipulated by the DTC\nfor the said purpose before allowing them to operate on road.\n(4.5) Moreover, it shall also be ensured that existing drivers of cluster(concessionaire) must\nundergo the periodical training at par with the driver of the DTC for the period as\nprescribed by the DTC. The training will be provided by the DTC at the venue as stipulate\nby DTC.\nThe Cluase-45 of the permit condition shall be read as uncer\ncondition shall be read as under:-\n(45) In pursuance of the Gazette Notification GSR 681(E) duly notified by MoRTH, Dated 23-\n09-2019 the minimum educational qualification as stipulate has been omitted for all\noperating/driving the vehicles under the said permit subject to the condition that the drivers\nmust identify and understood of various signs as stipulated in Motor Vehicle Rule-1989\nwhich are being used for making a discipline on the road. The exemption has been granted\nwith regard to minimum qualification in case of conductor license also.\nThis issues with the approval of The Principal Secretary -Cum-Commissioner/Chairman\nSTA Board, Transport Department, GNCTD and come in to force with immediate effect.\nIrsln\n(0.2\ny\nह\nSECRETARY, (STA)\nCopy for information:-\n1.\nPr. Secretary-cum-Commissioner, Transport Department, GNCTD.\n2.\nManaging Director, DTC.\n3,\nSpecial Commissioner-lll, Transport Department, GNCTD.\n4,\nSpecial Commissioner (Traffic), Delhi Police.\n5,\nSh. C.K. Goyal, Vice President, Road Transport DIMTS.\n6.\nSSA (IT), Transport Department with the request to upload the circular on the website\nof Transport Department for the information of all concerned.\n\\ /\nJA:\nra)\nSECRETARY,\n(STA)",
+"doc_id": 33,
+"title": "Permit condition for stage carriage buses DTC cluster and private buses including feeder rtv mini midi buses 15.03.2013",
+"page": 1,
+"url": "https://transport.delhi.gov.in/sites/default/files/circulars-orders/permit_condition_for_stage_carriage_buses_dtc_cluster_and_private_buses_including_feeder_rtv_mini_midi_buses_15.03.2013.pdf",
+"match": "Clanse-4 of the permit condition shall he reac #8 BEEZ\nshall be read as under:-\n(4)\n॥shall be ensured that the buses with valid permit shall be operated by authorized drivers\nholding HMV category driving license for at least 03 years along with the public service\nvehicle (PSV) Badge duly issued by the licensing authority, Transport Department,\nGNCTD.\nहै\nThe following new conditions have been inserted in the said conditions:"
+},
+{
+"id": "C665",
+"cite": "[sources/official/transport-dept-permit-conditions.pdf#p1]",
+"tag": "official_record",
+"text": "1 \n \n \nPERMIT CONDITIONS FOR STAGE CARRIAGE BUSES (DTC, \nCLUSTER AND PRIVATE BUSES INCLUDING FEEDER , RTV , \nMINI , MIDI BUSES \n(updated upto January 2013) \n \n(1) \nThe permits shall be subject to the conditions/provisions as laid \ndown in the Motor Vehicles Act, 1988 and rules made there under and \nalso subject to the conditions/directions laid down by the STA, Delhi \nfrom time to time. Further, terms and conditions of specific schemes \nwill be additional permit conditions for the permit granted under the \nparticular scheme.\n(2) \nThe bus shall be used only on the route specified in the permit or \nas changed from time to time by the STA in consideration of traffic \npattern, commuter patterns or other factors considered relevant. \n \n(3) \nThe operation of the permit shall commence from the date \nmentioned in the permit. \n(4) \nIt shall be ensured that buses valid on permit are plied by \nauthorized drivers holding commercial driving licence of the concerned \ncategory for at least 5 years. Further, the driver should hold Public \nService Vehicles (PSV) and badge issued by the Transport \nDepartment, Delhi.\n(5) \nThe buses on road shall not have any person of the permit \nholder other than a Driver and Conductor and no person including the \nconductor shall be on the stairs of a bus or hand outside the door of a \nbus. \n(6) \nPermit holder shall ensure that no driver is allowed to perform \nduty for more than eight hours in a day and second driver is engaged \nwhere buses ply more than eight hours. \n(7) \nPermit holder shall ensure that a conductor, having conductor \nlicence and P.S.V. Badge issued by the Transport Department, Delhi \nis employed on the bus. \n(8) \nThe permit holder shall ply the bus as per approved time-table \nand on the assigned route. It shall be ensured that the trip is plied",
+"doc_id": 21,
+"title": "Transport dept permit conditions",
+"page": 1,
+"url": "",
+"match": "(5) \nThe buses on road shall not have any person of the permit \nholder other than a Driver and Conductor and no person including the \nconductor shall be on the stairs of a bus or hand outside the door of a \nbus. \n(6) \nPermit holder shall ensure that no driver is allowed to perform \nduty for more than eight hours in a day and second driver is engaged \nwhere buses ply more than eight hours. \n(7) \nPermit holder shall ensure that a conductor, having conductor \nlicence and P.S.V. Badge issued by the Transport Department, Delhi \nis employed on the bus."
+},
+{
+"id": "C2107",
+"cite": "[https://transport.delhi.gov.in/sites/default/files/circulars-orders/permit_condition_for_stage_carriage_buses_dtc_cluster_and_private_buses_including_feeder_rtv_mini_midi_buses_15.03.2013.pdf#p2]",
+"tag": "official_record",
+"text": "»\n\\\n|\nहे\nPERMIT CONDITIONS FOR STAGE CARRIAGE BUSES (DTC,\nCONDITIONS FOR STAGE CARRIAGE BUSES (DTC\n'%\nCLUSTER AND PRIVATE BUSES INCLUDING FEELER I RIV]\nINCLUDING FEEDER /RTV /\n=\nMINI / MIDI BUSES (15.3.2013)\n/ MIDI BUSES\n(15.3.2013\n(1)\nThe permits shall be subject to the conditions/provisions as laid\ndown in the Motor Vehicles Act, 1988 and rules made there under and\nalso subject to the conditions/directions laid down by the STA, Delhi\nfrom time to time. Further, terms and conditions of specific schemes\nwill be additional permit conditions for the permit granted under the\nparticular scheme.\n(2)\nThe bus shall be used only on the route specified in the permit or\nas changed from time to time by the STA in consideration of traffic\npattern, commuter patterns or other factors considered relevant.\n(3)\nThe operation of the permit shall commence from the date\nmentioned in the permit.\n(4)\nIt shall be ensured that buses valid on permit are plied by\nauthorized drivers holding commercial driving licence of the concerned\ncategory for at least 5 years.\nFurther, the driver should hold Public\nService\nVehicles\n(PSV)\nand\nbadge\nissued\nby\nthe\nTransport\nDepartment, Delhi.\n(5)\nThe buses on road shall not have any person of the permit\nholder other than a Driver and Conductor and no person including the\nconductor shall be on the stairs of a bus or hand outside the door of a\nbus.\n(6)\nPermit holder shall ensure that no driver is allowed to perform\nduty for more than eight hours in a day and second driver is engaged\nwhere buses ply more than eight hours.\n(7)\nPermit holder shall ensure that a conductor, having conductor\nlicence and P.S.V. Badge issued by the Transport Department, Delhi\nis employed on the bus.\n(8)\nThe permit holder shall ply the bus as per approved time-table\nand on the assigned route.\nIt shall be ensured that the trip is plied",
+"doc_id": 33,
+"title": "Permit condition for stage carriage buses DTC cluster and private buses including feeder rtv mini midi buses 15.03.2013",
+"page": 2,
+"url": "https://transport.delhi.gov.in/sites/default/files/circulars-orders/permit_condition_for_stage_carriage_buses_dtc_cluster_and_private_buses_including_feeder_rtv_mini_midi_buses_15.03.2013.pdf",
+"match": "(5)\nThe buses on road shall not have any person of the permit\nholder other than a Driver and Conductor and no person including the\nconductor shall be on the stairs of a bus or hand outside the door of a\nbus.\n(6)\nPermit holder shall ensure that no driver is allowed to perform\nduty for more than eight hours in a day and second driver is engaged\nwhere buses ply more than eight hours.\n(7)\nPermit holder shall ensure that a conductor, having conductor\nlicence and P.S.V. Badge issued by the Transport Department, Delhi\nis employed on the bus."
+},
+{
+"id": "C2980",
+"cite": "[sources/official/dtc-concession-agreements-tcmsl-ecolife-ac-ebus-2023.pdf#p188]",
+"tag": "official_record",
+"text": "नश१8१-\nSCHEDULE-O\n(See Clause 5.5.4)\nSTAFFING QUALIFICATIONS\n1.\nDrivers:\nThe Operator to ensure that the driver complies with the following conditions:\n(a)\nMust be a holder of a valid Driving license in accordance with Applicable Laws for\nat least 3 years preceding the date of employment; (the Operator to submit copies of\nthe licenses of all such Drivers appointed by it to the Authority for its record);\n(b)\nShould possess minimum tenth standard qualifications and any other educational/\nother requirements such as Public Service Vehicle (PSV) badge issued by Transport\nDepartment, GNCTD as prescribed under Applicable Law;\n(८)\nShould possess minimum 3 years experience of driving heavy transport vehicles in\nIndia and not allowed to drive the heavy transport vehicles beyond the age of 60 years;\n(d)\nShould not have been blacklisted from operation of a heavy commercial vehicle and\nor a transport vehicle;\n(e)\nShould not have any pending cases related to fatal accidents or traffic fines due or\nhave his license suspended at any time during the last 3 years preceding Effective\nDate;\n[63]\nShould meet all requirements specified under Applicable Laws including without\nlimitation, the Central Motor Vehicle Rules, 1989.\n(2)\nShould be medically fit for driving heavy transport vehicle as per DTC Medical\nstandard for the post of driver and should not have been convicted by any court of\nlaw.\noyहे)\nन\n\\\\ TR\ni",
+"doc_id": 50,
+"title": "DTC concession agreements TCMSL ecolife AC ebus 2023",
+"page": 188,
+"url": "https://dtc.delhi.gov.in/sites/default/files/DTC/circulars-orders/tcmsl_concession_agreement_100_ac_e-bus_1_2_1.pdf",
+"match": "e licenses of all such Drivers appointed by it to the Authority for its record);\n(b)\nShould possess minimum tenth standard qualifications and any other educational/\nother requirements such as Public Service Vehicle (PSV) badge issued by Transport\nDepartment, GNCTD as prescribed under Applicable Law;"
+},
+{
+"id": "C2027",
+"cite": "[https://dtc.delhi.gov.in/sites/default/files/volume_ii_dca_e_bus.pdf#p197]",
+"tag": "official_record",
+"text": "SCHEDULE-O\n(See Clause 5.5.4)\nSTAFFING QUALIFICATIONS\n1.\nDrivers:\nThe Operator to ensure that the driver complies with the following conditions:\n(a)\nMust be a holder of a valid Driving license in accordance with Applicable Laws for\nat least 3 years preceding the date of employment; (the Operator to submit copies of\nthe licenses of all such Drivers appointed by it to the Authority for its record);\n(b)\nShould possess minimum tenth standard qualifications and any other educational/\nother requirements such as Public Service Vehicle (PSV) badge issued by Transport\nDepartment, GNCTD as prescribed under Applicable Law;\n(0)\nShould possess minimum 3 years” experience of driving heavy transport vehicles in\nIndia and not allowed to drive the heavy transport vehicles beyond the age of 60 years;\n(d)\nShould not have been blacklisted from operation of a heavy commercial vehicle and\nor a transport vehicle;\n(e)\nShould not have any pending cases related to fatal accidents or traffic fines due or\nhave his license suspended at any time during the last 3 years preceding Effective\nDate;\n®\nShould meet all requirements specified under Applicable Laws including without\nlimitation, the Central Motor Vehicle Rules, 1989.\n(2)\nShould be medically\nfit for driving heavy transport vehicle as per DTC Medical\nstandard for the post of driver and should not have been convicted by any court of\nlaw.\n197",
+"doc_id": 32,
+"title": "Volume ii DCA e bus",
+"page": 197,
+"url": "https://dtc.delhi.gov.in/sites/default/files/volume_ii_dca_e_bus.pdf",
+"match": "e licenses of all such Drivers appointed by it to the Authority for its record);\n(b)\nShould possess minimum tenth standard qualifications and any other educational/\nother requirements such as Public Service Vehicle (PSV) badge issued by Transport\nDepartment, GNCTD as prescribed under Applicable Law;"
+},
+{
+"id": "C2350",
+"cite": "[sources/official/dtc-concession-agreements-tcmsl-ecolife-ac-ebus-2023.pdf#p27]",
+"tag": "official_record",
+"text": "The Operator acknowledges, agrees and undertakes that employment of foreign personnel by\nthe Operator and/or its Contractors and their sub-contractors shall be subject to grant of\nrequisite regulatory permits and approvals including employment/residential visas and work\npermits, if any required, and the obligation to apply for and obtain the same shall and will\nalways be of the Operator and, notwithstanding anything to the contrary contained in this\nAgreement, refusal of or inability to obtain any such permits and approvals by the Operator or\nany of its Contractors or sub-contractors shall not constitute Force Majeure Event, and shall\nnot in any manner excuse the Operator from the performance and discharge of its obligations\nand liabilities under this Agreement.\nLL]\nObligations relating to employment of personnel\n55.1\nThe Operator shall ensure that the personnel engaged by it in the performance of its\nobligations under this Agreement are at all times properly trained for their respective\nfunctions.\n5.52\nThe Operator shall, notwithstanding its obligations contained herein for employment and\ntraining of staff, undertake capacity building training and workshops for Bus maintenance,\nMaintenance Depots and other infrastructure operations and maintenance etc., as may be\ndirected by the Authority and in accordance with Article 23 hereto.\n5.53\nThe Operator shall ensure that the personnel engaged by it in the performance of its\nobligations under this Contract are at all times properly trained and possess the requisite skill\nand qualifications as per Good Industry Practice for undertaking their respective functions as\nprovided in Article 23 of this Agreement.\n55.4\nThe Operator agrees that Drivers appointed by it for the performance of Services shall comply\nwith the requirements set forth in Schedule-O.\n5.5.5\nPrior to engaging any Driver for operating the Buses, under and in accordance with this\nContract, the Operator shall ensure that each such Driver receives a combination of classroom\ninstruction and behind-the-wheel instruction as specified in Article 23 sufficient to enable\neach Driver to operate the Bus in a safe and efficient manner in terms of this Contract.\nd\n5.5.6\nThe Operator shall ensure that each Driver receives refresher training course from time to\ntime during the Contract Period as specified in Clause 23.2.\n55.7\nThe Authority may require the Operator to immediately remove any staff member/ personnel\nemployed by the Operator for the purpose of the Project, subject to provision of reasonable\nevidence, who in the opinion of the Authority:\n(a)\npersists in any misconduct;\n(b)\nis incompetent or negligent in the performance of his duties;\n(c)\nfails to conform with any provisions ofthis Contract; or\n(a\n(d)\npersists in any conduct which is prejudicial toa\nsafety\necurity of the\n(न\nZN\npassengers and general public.\n745 | ae\nC | i 2\nThe Operator shall be solely and exclusively responsible for all Drivers, employees,\nON\nJ)\nworkmen, personnel and staff employed for the purposes of implementing the Project. The\n२०:\nSy\nhos)7\n0\nBi",
+"doc_id": 50,
+"title": "DTC concession agreements TCMSL ecolife AC ebus 2023",
+"page": 27,
+"url": "https://dtc.delhi.gov.in/sites/default/files/DTC/circulars-orders/tcmsl_concession_agreement_100_ac_e-bus_1_2_1.pdf",
+"match": "ver to operate the Bus in a safe and efficient manner in terms of this Contract.\nd\n5.5.6\nThe Operator shall ensure that each Driver receives refresher training course from time to\ntime during the Contract Period as specified in Clause 23.2."
+}
+],
+"excluded_false_positives": [],
+"records_used": [
+{
+"cite": "[https://transport.delhi.gov.in/sites/default/files/circulars-orders/permit_condition_for_stage_carriage_buses_dtc_cluster_and_private_buses_including_feeder_rtv_mini_midi_buses_15.03.2013.pdf#p1]",
+"doc_id": 33,
+"title": "Permit condition for stage carriage buses DTC cluster and private buses including feeder rtv mini midi buses 15.03.2013",
+"tag": "official_record",
+"checks": [
+{
+"anchor": "state",
+"asked": [
+"Delhi"
+],
+"found": [
+"Delhi"
+],
+"match": true
+}
+]
+},
+{
+"cite": "[sources/official/transport-dept-permit-conditions.pdf#p1]",
+"doc_id": 21,
+"title": "Transport dept permit conditions",
+"tag": "official_record",
+"checks": [
+{
+"anchor": "state",
+"asked": [
+"Delhi"
+],
+"found": [
+"Delhi"
+],
+"match": true
+}
+]
+},
+{
+"cite": "[sources/official/dtc-concession-agreements-tcmsl-ecolife-ac-ebus-2023.pdf#p188]",
+"doc_id": 50,
+"title": "DTC concession agreements TCMSL ecolife AC ebus 2023",
+"tag": "official_record",
+"checks": [
+{
+"anchor": "state",
+"asked": [
+"Delhi"
+],
+"found": [
+"Bihar",
+"Delhi",
+"Maharashtra"
+],
+"match": true
+}
+]
+},
+{
+"cite": "[https://dtc.delhi.gov.in/sites/default/files/volume_ii_dca_e_bus.pdf#p197]",
+"doc_id": 32,
+"title": "Volume ii DCA e bus",
+"tag": "official_record",
+"checks": [
+{
+"anchor": "state",
+"asked": [
+"Delhi"
+],
+"found": [
+"Delhi"
+],
+"match": true
+}
+]
+}
+],
+"hitl_cards": [],
+"fetched": [],
+"rti": []
+}
+]
+}
+}

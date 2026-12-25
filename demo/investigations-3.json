@@ -1,0 +1,116 @@
+{
+"id": 3,
+"query": "2019 Kotwali PS accident case involving a DTC bus",
+"state": "Delhi",
+"online": 0,
+"use_llm": 1,
+"status": "done",
+"stage": null,
+"created_at": "2026-12-25T14:01:54+00:00",
+"finished_at": "2026-12-25T14:01:55+00:00",
+"error": null,
+"result": {
+"query": "2019 Kotwali PS accident case involving a DTC bus",
+"sections": [
+{
+"sub_query": {
+"kind": "incident",
+"text": "2019 Kotwali PS accident case involving a DTC bus",
+"anchors": {
+"states": [
+"Delhi"
+],
+"districts": [
+"North"
+],
+"police_stations": [
+"Kotwali"
+],
+"years": [
+2019
+],
+"statutes": [
+"BNS 106",
+"BNS 125(a)",
+"BNS 125(b)",
+"BNS 281",
+"IPC 279",
+"IPC 304A",
+"IPC 337",
+"IPC 338"
+],
+"persons": [],
+"employers": [
+"DTC"
+]
+}
+},
+"stages": [
+"A:local"
+],
+"coverage": 0,
+"claims": [],
+"gaps": [],
+"mode": "empty",
+"evidence": [],
+"excluded_false_positives": [],
+"records_used": [],
+"hitl_cards": [
+"0d71900c85",
+"ee7ef14852"
+],
+"fetched": [],
+"rti": [
+{
+"to": "DTC PIO",
+"question": "Which company operated the bus involved in the accident registered at Kotwali police station (North) in 2019, and from which depot?",
+"rewritten_from": null,
+"exemption_avoided": null
+},
+{
+"to": "DTC PIO",
+"question": "Was the driver of that bus engaged by DTC or by the operator, and on what date?",
+"rewritten_from": null,
+"exemption_avoided": null
+},
+{
+"to": "DTC PIO",
+"question": "Was the driver's licence verified with the issuing RTO before deployment? On what date, and by which office?",
+"rewritten_from": null,
+"exemption_avoided": null
+},
+{
+"to": "DTC PIO",
+"question": "Did the driver hold a valid PSV badge on the date of the incident?",
+"rewritten_from": null,
+"exemption_avoided": null
+},
+{
+"to": "DTC PIO",
+"question": "What training was given before deployment on electric buses, for how many days, and by whom?",
+"rewritten_from": null,
+"exemption_avoided": null
+},
+{
+"to": "Transport Dept / STA PIO",
+"question": "Was the STA informed of the driver's appointment under permit condition 12? Please give a copy with personal details removed.",
+"rewritten_from": null,
+"exemption_avoided": null
+},
+{
+"to": "DTC PIO",
+"question": "Please give the concession-agreement clauses on driver qualification, verification, training and penalties.",
+"rewritten_from": null,
+"exemption_avoided": null
+},
+{
+"to": "DTC PIO",
+"question": "How many operator-deployed drivers were found with invalid or fake licences in each of the last three years?",
+"rewritten_from": null,
+"exemption_avoided": null
+}
+]
+}
+]
+}
+}

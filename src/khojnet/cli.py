@@ -24,7 +24,8 @@ def render(result: dict) -> str:
                    f"stages={','.join(s['stages'])} coverage={s['coverage']} mode={s['mode']}\n")
         out.append("### Findings" if s["claims"] else "### Findings\n_No kept evidence for this sub-query._")
         for c in s["claims"]:
-            out.append(f"- **[{c['tag']}]** {c['text']} {' '.join(c['cites'])}")
+            check = f" (CHECK: {', '.join(c['unverified'])} not found on the cited page)" if c.get("unverified") else ""
+            out.append(f"- **[{c['tag']}]** {c['text']} {' '.join(c['cites'])}{check}")
         if s["gaps"]:
             out.append("\n### Gaps\n" + "\n".join(f"- {g}" for g in s["gaps"]))
         if s["excluded_false_positives"]:
