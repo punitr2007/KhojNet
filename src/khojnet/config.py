@@ -50,6 +50,7 @@ def setup() -> None:
         (d / sub).mkdir(parents=True, exist_ok=True)
     os.environ.setdefault("CRAWL4_AI_BASE_DIRECTORY", str(d / ".crawl4ai"))
     os.environ.setdefault("FASTEMBED_CACHE_PATH", str(d / "models"))
+    os.environ.setdefault("CRAWL4AI_NO_CLOUD_NOTICE", "1")
     _install_redactor()
 
 

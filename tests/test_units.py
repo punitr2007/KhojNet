@@ -41,6 +41,13 @@ def test_kotwali_state_collision():
     assert reason and "state mismatch" in reason
 
 
+def test_article_covering_two_incidents_not_a_collision():
+    q = extract("Amit Kumar Kotwali PS North Delhi 2019 IPC 279", is_query=True)
+    h = _hit("A case was registered against Amit Kumar at PS Kotwali, Delhi (FIR No. 427/2019) under Sections 279 "
+             "and 337 IPC. The DTC bus crashed at Sangam Vihar in 2026.")
+    assert gate.check(q, h) is None
+
+
 def test_name_only_match_quarantined():
     q = extract("Amit Kumar DTC driver Sangam Vihar 2026", is_query=True)
     h = _hit("Amit Kumar was promoted.")  # no corroborating anchor at all
@@ -98,6 +105,12 @@ def test_query_split():
     assert not rules.anchors.years and not rules.anchors.persons and not rules.anchors.police_stations
 
 
+def test_contract_question_beside_a_named_case_is_not_gated():
+    subs = router.split("2019 Kotwali PS accident case of DTC driver Amit Kumar, plus what penalties follow a fatal "
+                        "accident under the DTC e-bus concession agreement", state="Delhi")
+    assert [s.kind for s in subs] == ["incident", "rules"] and not subs[1].anchors.persons
+
+
 @pytest.mark.skipif(not TRIALS.exists(), reason="trial fixtures absent")
 def test_classify():
     ecourts = (TRIALS / "courts/ecourts_services_httpx.html").read_text(errors="ignore")
@@ -105,7 +118,9 @@ def test_classify():
     kanoon = (TRIALS / "jina_markdown/indiankanoon_dtc_driver.md").read_text(errors="ignore")
     assert acquire.classify(200, kanoon) == "blocked"
     assert acquire.classify(200, "<html><body><script>app()</script></body></html>", content_type="text/html") == "js_shell"
-    assert acquire.classify(200, "", "https://gem.gov.in/x") == "captcha"  # registry-gated, no network needed
+    assert acquire.classify(200, "", "https://gem.gov.in/x") == "captcha"
+    article = "<html><body>" + "<p>Long news article text.</p>" * 60 + '<script>{"internationalCaptcha":"0"}</script></body></html>'
+    assert acquire.classify(200, article, content_type="text/html") == "ok"  # JS config is not a CAPTCHA  # registry-gated, no network needed
 
 
 def test_404_goes_to_wayback(tmp_path, monkeypatch):

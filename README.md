@@ -8,26 +8,11 @@ an archived source file. It never merges two people because they share a common 
 when the record you need sits behind one, it tells you exactly what to type into the portal and picks up the file the
 moment you save it.
 
-```text
-$ khojnet ask "Find 2019 Kotwali PS accident records for the DTC driver, plus e-bus contractor hiring & tender status" --state Delhi
+![KhojNet web app: five cited findings about a bus concession agreement, with the exact clause highlighted beside them](docs/screenshot.webp)
 
-## 1. Incident sub-query      Delhi · North · Kotwali · 2019 · IPC 279/337/338/304A ⇄ BNS 281/125/106
-   Findings: none kept — the archive holds no 2019 Kotwali record.
-   excluded_false_positives
-     - 4 news reports on a 2026 Sangam Vihar crash — PS mismatch: Sangam Vihar vs Kotwali; incident year 2026 ∉ {2019}
-     - a 2014 High Court judgment on a same-name DTC driver — incident year 2007–2014 ∉ {2019}
-   HITL lookup cards → Delhi Police "View FIR", eCourts (Tis Hazari / Rohini)
-   RTI questions (Section 6(1)) → 8 process questions, none asking for personal data
-
-## 2. Rules sub-query
-   [official_record] Permit conditions require a commercial licence held for at least 5 years plus a PSV badge.
-                     [transport-dept-permit-conditions.pdf#p1]
-   [official_record] DTC's contract-driver notice asks for an HMV licence held for at least 3 years.
-                     [dtc-short-term-contract-driver-notice.pdf#p1]
-   Gaps: training hours for electric-bus drivers are not stated in the evidence.
+```bash
+uv run khojnet serve      # then open http://127.0.0.1:8790
 ```
-
-*(Output abbreviated; names of private individuals are left out of this README on purpose.)*
 
 ---
 
@@ -80,7 +65,9 @@ its SHA-256 hash and fetch time, and every claim it makes carries a `[file#page]
 - **OCR for scanned PDFs.** Tesseract with English and Hindi, triggered per page, cached per file hash and page.
 - **Hybrid retrieval.** SQLite FTS5 BM25 for exact identifiers (FIR numbers, tender IDs, section numbers) + multilingual
   dense embeddings for meaning + hard metadata filters (`jurisdiction_state`, `source_tier`, `doc_type`, `year`) +
-  cross-encoder reranking + one-chunk-per-document diversity.
+  a cross-encoder that votes on the order. Matches are found on small passages, then the **whole page** is read.
+- **Amended rules.** When a cited official record says it amends an earlier rule ("in partial modification", "shall be
+  read as under"), that passage travels with it, so an old rule is reported as superseded and not as current.
 - **Disambiguation gate.** Quarantines homonyms and same-name police stations, with a human-readable reason for each.
 - **Grounded synthesis.** An LLM writes claims **only** from the retrieved evidence; any claim citing evidence that was
   not supplied is dropped. Without an LLM it produces a deterministic extractive brief.
@@ -91,6 +78,8 @@ its SHA-256 hash and fetch time, and every claim it makes carries a `[file#page]
   for refusal.
 - **Structured tender extraction.** Pulls tender ID, authority, operator, bus count, driver clauses and dates into JSON,
   using the LLM by default or ScrapeGraphAI on request (with a credit budget).
+- **Web app.** Ask, read each finding beside its source, see why a record was set aside, do the lookups and copy an RTI
+  application, all in the browser and all on your own machine.
 - **CLI and MCP server.** Use it from the terminal, or give Claude Code (or any MCP client) five tools: `search`, `ask`,
   `fetch`, `hitl_cards`, `ingest_drop`.
 
@@ -134,7 +123,8 @@ Without a key, KhojNet still works and returns an extractive brief (`--no-llm`).
 uv run khojnet ingest ~/research/sources ~/research/pdfs
 # {"new": 30, "skipped": 1, "documents": 30, "chunks": 1343, "ocr_pages": 79}   <- reference corpus
 
-uv run khojnet ask "What licence experience must a DTC contract driver have?" --state Delhi
+uv run khojnet serve                    # web app at http://127.0.0.1:8790
+uv run khojnet ask "What licence experience must a DTC contract driver have?" --state Delhi   # or the terminal
 ```
 
 The first ingest downloads about 300 MB of embedding and reranker models into `data/models/` and OCRs every scanned
@@ -221,9 +211,13 @@ Everything lives in one SQLite file:
 | `ocr_cache` | OCR text per file hash, page and DPI |
 | `not_retrieved` | URLs that need a human, with the reason and card path |
 
-A search takes the BM25 top 50 and the dense top 50 under the same filters, fuses them with reciprocal-rank fusion,
-weights by tier (official 1.0, Indian press 0.85, global 0.7), reranks with a cross-encoder, then orders results so
-every document's best chunk comes before any document's second chunk.
+A search runs your own wording *and* the expanded wording through BM25 and dense search, fuses the four rankings
+(reciprocal-rank fusion) and weights by tier (official 1.0, Indian press 0.85, global 0.7). The cross-encoder then casts
+one more vote. It does not get the last word, because it scores contract tables and clause fragments close to zero.
+
+Each match is then widened to its **whole page**. A fragment such as "accident 10,000 & (Operator should change the
+driver…)" means nothing without the "Penalty" heading above it. On a set of 14 known facts from the reference corpus,
+this took the evidence pack from 9 found to 12.
 
 ### 6. The disambiguation gate (`gate.py`)
 
@@ -283,6 +277,7 @@ Save the file with the card ID as its prefix, and `khojnet watch` indexes it and
 | `khojnet watch [--once]` | Polls `data/drop/{court,official,news}/` every 5 s and ingests new files. |
 | `khojnet hitl` | Lists open lookup cards. |
 | `khojnet extract-tender LABEL [--extractor llm\|sgai]` | Structured tender record from an indexed document (matched by label). |
+| `khojnet serve [--port 8790]` | Runs the web app on this machine only. Also watches the drop folder. |
 | `khojnet mcp` | Runs the MCP server on stdio. |
 
 Examples:
@@ -345,6 +340,9 @@ LLM_API_KEY=${GROQ_API_KEY}
 LLM_MODEL=openai/gpt-oss-120b
 ```
 
+Set `LLM_FALLBACK_BASE_URL`, `LLM_FALLBACK_API_KEY` and `LLM_FALLBACK_MODEL` to have a second provider tried once when
+the main one fails (quota, overload). If both fail, findings are quoted key passages.
+
 `tiers.toml` controls the source tiers: extra Tier 1 domains, portals that must never be automated (`gated`), Tier 2
 press domains, Tier 3 fallback domains, and when the web stages run (`min_official_hits` official hits whose rerank
 score exceeds `score_floor`).
@@ -370,6 +368,8 @@ KhojNet/
 │   ├── hitl.py             # lookup cards, drop-folder watcher
 │   ├── synth.py            # epistemic tags, grounding, LLM, RTI drafts, tender extraction
 │   ├── cli.py              # command line
+│   ├── server.py           # web app: local API, background jobs, drop-folder watcher
+│   ├── web/                # the web app itself (HTML, CSS, JavaScript, Geist font)
 │   └── mcp_server.py       # MCP server (stdio)
 ├── tests/                  # unit + benchmark + privacy tests
 └── data/                   # gitignored — archive/, drop/, hitl/, models/, khojnet.db
@@ -387,13 +387,14 @@ Tier 1 list in `tiers.toml` and the corpus-based tests are skipped.
 
 ```bash
 uv run pytest -q
-# 20 passed in ~40 s (with the reference corpus; without it the corpus tests are skipped)
+# 39 passed in ~55 s (with the reference corpus; without it the corpus tests are skipped)
 ```
 
 | Suite | Covers |
 | --- | --- |
 | `test_units.py` (no corpus, no network) | `.env` expansion, Kotwali state collision, name-only quarantine, statute aliases, RTI exemption filter, grounding, LLM-failure fallback, query split, response classification, 404 → Wayback, gated portal → card with zero network calls |
 | `test_benchmark.py` (real corpus, offline) | Same-name court case quarantined while the real crash report is kept · IPC 279 query reaches a BNS 281 chunk · both licence rules (3-year and 5-year) in the top 5 · OCR recovers text from four scanned PDFs · duplicate PDF stored once · re-ingest adds nothing · full Kotwali brief: no false evidence, 2026 coverage excluded, two cards, RTI drafts |
+| `test_server.py` (no corpus, no network) | Other websites cannot drive the app · private addresses refused · uploads stay in the drop folder · archived pages are sandboxed · lookups resolve · unreadable files are set aside once · investigation lifecycle · whole-page evidence |
 | `test_privacy.py` | [saarthi](https://github.com/SelfOverflow/saarthi) privacy gate over `src/` (no secret or PII log leaks; `.gitignore` covers secrets) · log redactor |
 
 The two homonym tests also need the real case identity, which is deliberately kept out of the repository: set
@@ -414,7 +415,9 @@ The benchmark builds a fresh index in a temporary directory every run, seeded fr
 | **Split before gating** | One brief can mix a 2019 incident with 2026 tenders; gating them together would exclude everything. |
 | **Document-level person check** | A judgment titled "X vs Y" may not repeat the name in every paragraph; every chunk of a document that names the person is gated. |
 | **Local embeddings** | Files you drop in (FIRs, court orders) are indexed without leaving the machine. Only the evidence chosen for an answer is sent to the LLM, and `--no-llm` sends nothing. |
-| **Rerank on top of fusion, then diversify** | Fusion gives recall; the cross-encoder gives precision; one-chunk-per-document keeps the evidence pack from being three paragraphs of the same notice. |
+| **Search small, read big** | Small passages match precisely; whole pages carry the headings and table rows that give them meaning. |
+| **The reranker votes, it does not decide** | A small prose-trained model buried penalty tables that both search methods had found. |
+| **Plain HTML, CSS and JavaScript for the web app** | No build step, no Node, nothing to update. Archived text is inserted as text, never as HTML. |
 | **Weakest-tag rule** | A claim is only as strong as its weakest cited source. |
 | **HITL instead of CAPTCHA solving** | Solvers break, violate portal terms, and remove human accountability for sensitive criminal records. |
 | **ScrapeGraphAI opt-in with a budget** | The free tier is small; the LLM extractor does the same job at no credit cost, so ScrapeGraphAI is a second opinion. |
@@ -430,6 +433,9 @@ The benchmark builds a fresh index in a temporary directory every run, seeded fr
   statements are allegations.
 - **RTI questions ask about process**, not people: they avoid personal identifiers (8(1)(j)) and live investigation
   records (8(1)(h)), and ask for copies "with personal details removed" where relevant.
+- **The web app is local.** It listens on 127.0.0.1 only, rejects requests that come from other sites, refuses to fetch
+  private network addresses, and opens archived pages in a sandbox with scripts off. It has no login: do not expose it.
+- **Private people stay unnamed.** Findings describe victims, witnesses and complainants by role.
 - **Logs are redacted** for Aadhaar, PAN, driving-licence numbers and API keys.
 - **Respect the sources.** KhojNet identifies itself with a research user-agent and fetches single pages on demand; it is
   not a crawler.
@@ -438,8 +444,8 @@ The benchmark builds a fresh index in a temporary directory every run, seeded fr
 
 ## Limitations
 
-- **The false-positive list covers only what retrieval surfaced.** A same-name record that never ranks in the top
-  results is neither used nor listed.
+- **Clauses filed under an unrelated heading can be missed.** Two of the 14 benchmark facts still are, for example a
+  retraining duty that sits inside a driving-simulator specification. Search the archive for the exact words too.
 - **The reranker is English-only** (`ms-marco-MiniLM-L-6-v2`); Hindi OCR text ranks poorly. Swap in
   `jinaai/jina-reranker-v2-base-multilingual` when Hindi sources matter.
 - **The gazetteer is a seed.** Police stations and districts outside the list are recognised only from context
@@ -469,7 +475,8 @@ Built on [Crawl4AI](https://github.com/unclecode/crawl4ai), [PyMuPDF](https://gi
 [ScrapeGraphAI](https://github.com/ScrapeGraphAI/Scrapegraph-ai), the
 [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk), the Indian public-record registry
 [india-osint](https://github.com/Ghongha007/india-osint), and the Internet Archive's
-[Wayback Machine](https://web.archive.org).
+[Wayback Machine](https://web.archive.org). The web app is set in [Geist](https://github.com/vercel/geist-font)
+(SIL Open Font License, included).
 
 ---
 

@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 import asyncio
+import contextlib
 import logging
 import re
 import shutil
 import socket
 import sqlite3
 import subprocess
+import sys
 import tempfile
 from datetime import UTC, datetime
 from pathlib import Path
@@ -21,7 +23,9 @@ from .anchors import Anchors
 
 log = logging.getLogger("khojnet.acquire")
 UA = "KhojNet/0.1 (public-record research; respects CAPTCHA/robots, no bypass)"
-_CAPTCHA = re.compile(r"captcha|g-recaptcha|hcaptcha|securimage", re.I)
+# A real CAPTCHA is a form element or visible prompt; JS config like "internationalCaptcha":"0" is not.
+_CAPTCHA_ATTR = re.compile(r"""(?:id|name|class)\s*=\s*["'][^"']*(?:captcha|recaptcha|securimage)""", re.I)
+_CAPTCHA_TEXT = re.compile(r"captcha", re.I)
 _CLOUDFLARE = re.compile(r"cf-chl|cf_chl_opt|just a moment\.\.\.|attention required! \| cloudflare|"
                          r"checking your browser|enable javascript and cookies to continue", re.I)
 _TAGS = re.compile(r"<script.*?</script>|<style.*?</style>|<[^>]+>", re.S | re.I)
@@ -41,7 +45,7 @@ def classify(status: int, body: str, url: str = "", content_type: str = "") -> s
         return "captcha"
     if "pdf" in content_type:
         return "ok"
-    if _CAPTCHA.search(body):
+    if _CAPTCHA_ATTR.search(body) or _CAPTCHA_TEXT.search(_TAGS.sub(" ", body)):
         return "captcha"
     if "html" in content_type or body.lstrip()[:15].lower().startswith(("<!doctype", "<html")):
         return "js_shell" if visible_chars(body) < 500 else "ok"
@@ -58,7 +62,12 @@ def _save_and_ingest(db: sqlite3.Connection, data: bytes, url: str, ext: str, ti
     with tempfile.NamedTemporaryFile(suffix=ext, delete=False, dir=config.data_dir()) as f:
         f.write(data)
     try:
-        return store.ingest_file(db, Path(f.name), tier=tier, url=url, http_status=status, label=url)
+        doc_id = store.ingest_file(db, Path(f.name), tier=tier, url=url, http_status=status, label=url)
+        if row := db.execute("SELECT card FROM not_retrieved WHERE url=?", (url,)).fetchone():
+            hitl.resolve(Path(row[0]).stem, store.sha256_file(Path(f.name)))  # it opened this time: nothing left to do by hand
+            with db:
+                db.execute("DELETE FROM not_retrieved WHERE url=?", (url,))
+        return doc_id
     finally:
         Path(f.name).unlink(missing_ok=True)
 
@@ -148,11 +157,12 @@ def render_crawl4ai(url: str) -> str | None:
         await asyncio.sleep(1.5)
         cfg = BrowserConfig(browser_mode="cdp", cdp_url=f"http://127.0.0.1:{port}", headless=True, verbose=False)
         async with AsyncWebCrawler(config=cfg) as crawler:
-            res = await crawler.arun(url=url, config=CrawlerRunConfig(page_timeout=25000))
+            res = await crawler.arun(url=url, config=CrawlerRunConfig(page_timeout=25000, verbose=False))
             return str(res.markdown or "") if res.success and getattr(res, "status_code", 200) not in (403, 429) else None
 
     try:
-        return asyncio.run(run())
+        with contextlib.redirect_stdout(sys.stderr):  # Crawl4AI prints banners; stdout is the MCP channel
+            return asyncio.run(run())
     except Exception as e:
         log.warning("crawl4ai failed for %s: %s", url, type(e).__name__)
         return None

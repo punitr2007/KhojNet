@@ -7,7 +7,16 @@ import pytest
 from khojnet import config
 
 STATS: dict = {}
-CORPUS = [config.RESEARCH / "sources", config.RESEARCH / "scraped_trials" / "pdfs"]
+# Frozen: the research folder keeps growing, and new evidence would change what the benchmark should answer.
+_OFFICIAL = """dsssb-result-notice-178.pdf dtc-circulars-page1.html dtc-ebus-rfp-vol1.pdf dtc-female-driver-drive.pdf
+dtc-recruitment.html dtc-rr-amendment-drivers-male.html dtc-rr-amendment-drivers-male.pdf
+dtc-short-term-contract-driver-notice.pdf dtc-useful-links.html transport-dept-permit-conditions.pdf""".split()
+_NEWS = """icra-tmlcv-dtc.pdf indiatv-remand-report.html millenniumpost-custody.html national-herald-recruitment-gaps.html
+oneindia-cctv.html particle-1.html particle-2.html sundayguardian-dtc-contract.html tribune-contract-pay.html
+tribune-crash.html""".split()
+_S = config.RESEARCH / "sources"
+CORPUS = [*(_S / "official" / n for n in _OFFICIAL), *(_S / "news" / n for n in _NEWS), _S / "court",
+          config.RESEARCH / "scraped_trials" / "pdfs"]
 
 
 @pytest.fixture(scope="session")

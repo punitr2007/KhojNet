@@ -1,4 +1,4 @@
-"""khojnet ingest | ask | fetch | watch | hitl | extract-tender | mcp | doctor"""
+"""khojnet serve | ingest | ask | fetch | watch | hitl | extract-tender | mcp | doctor"""
 
 from __future__ import annotations
 
@@ -62,6 +62,8 @@ def main(argv: list[str] | None = None) -> int:
     t = sub.add_parser("extract-tender", help="structured tender record from an indexed document label")
     t.add_argument("label")
     t.add_argument("--extractor", choices=["llm", "sgai"], default="llm")
+    sv = sub.add_parser("serve", help="open the web app on this machine")
+    sv.add_argument("--port", type=int, default=8790)
     sub.add_parser("mcp", help="run the MCP server on stdio")
     sub.add_parser("doctor", help="check OCR / browser prerequisites")
     args = p.parse_args(argv)
@@ -73,6 +75,10 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "mcp":
         from .mcp_server import main as mcp_main
         mcp_main()
+        return 0
+    if args.cmd == "serve":
+        from .server import main as serve_main
+        serve_main(args.port)
         return 0
     if args.cmd == "hitl":
         from . import hitl

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import logging
 import os
 import re
 
@@ -10,8 +11,9 @@ from pydantic import BaseModel, field_validator
 
 from . import config
 
+log = logging.getLogger("khojnet.synth")
 TAG_RANK = {"allegation": 0, "press_report": 1, "foreign_reference": 2, "official_record": 3}
-_ALLEGATION = re.compile(r"\balleg\w*|\bclaim(?:ed|s)?\b|according to the union|\bunion (?:president|leader)|"
+_ALLEGATION = re.compile(r"\balleg\w*|\bclaim(?:ed|s)?\b(?!\s+(?:[\w-]+\s+){0,3}(?:lives|life)\b)|according to the union|\bunion (?:president|leader)|"
                          r"\bAAP leader|\bBJP leader|\bCongress leader|\bpolitical", re.I)
 
 
@@ -20,11 +22,12 @@ def tag(hit: dict) -> str:
         return "official_record"
     if hit["tier"] == "GLOBAL_FALLBACK":
         return "foreign_reference"
-    return "allegation" if _ALLEGATION.search(hit["text"]) else "press_report"
+    return "allegation" if _ALLEGATION.search(hit.get("match", hit["text"])) else "press_report"
 
 
 def pack(hits: list[dict], limit: int = 1200) -> list[dict]:
-    return [{"id": h["id"], "cite": h["cite"], "tag": tag(h), "text": h["text"][:limit]} for h in hits]
+    return [{"id": h["id"], "cite": h["cite"], "tag": tag(h), "text": h["text"][:limit], "doc_id": h["doc_id"],
+             "title": h["title"], "page": h["page"], "url": h["url"], "match": h.get("match", h["text"])} for h in hits]
 
 
 # --- grounding -------------------------------------------------------------
@@ -47,7 +50,7 @@ def extractive(evidence: list[dict], per_tag: int = 4) -> list[dict]:
     claims = []
     for t in TAG_RANK:
         for e in [e for e in evidence if e["tag"] == t][:per_tag]:
-            sents = re.split(r"(?<=[.!?])\s+", " ".join(e["text"].split()))
+            sents = re.split(r"(?<=[.!?])\s+", " ".join(e.get("match", e["text"]).split()))
             # chunks may open mid-sentence (window overlap): prefer the first sentence that starts cleanly
             first = next((x for x in sents if re.match(r"[A-Z0-9(\u0900-\u097F]", x) and len(x) > 30), sents[0])[:300]
             claims.append({"text": first, "citation_ids": [e["id"]], "cites": [e["cite"]], "tag": t})
@@ -59,13 +62,30 @@ def extractive(evidence: list[dict], per_tag: int = 4) -> list[dict]:
 SYSTEM = """You are KhojNet's grounded synthesizer for Indian public-record investigations.
 Use ONLY the evidence items given. Every claim must cite one or more evidence ids (e.g. "C12").
 Never state guilt; an accused person is accused. Press items are reports, not facts; union/political claims are allegations.
-If two official sources conflict (e.g. different licence-experience rules), state both with citations.
+Do not name victims, witnesses, complainants or junior staff, and never give a home address: describe them by role.
+"source" names the document each item comes from. Say who a rule binds (e.g. the operator's drivers, not DTC's own).
+If an item amends or replaces an earlier rule, give the amended rule as current and call the older one superseded.
+If two official sources conflict and neither replaces the other, state both with citations.
 Return JSON: {"claims":[{"text":..., "citation_ids":["C1"]}], "gaps":["what is still unknown, one line each"]}"""
 
 
-def llm_client():
+def llm_client(prefix: str = "LLM"):
     from openai import OpenAI
-    return OpenAI(base_url=os.environ["LLM_BASE_URL"], api_key=os.environ["LLM_API_KEY"])
+    return OpenAI(base_url=os.environ[f"{prefix}_BASE_URL"], api_key=os.environ[f"{prefix}_API_KEY"], timeout=60)
+
+
+def _chat(messages: list[dict], temperature: float, client=None) -> str:
+    """One JSON completion. If the main provider fails and LLM_FALLBACK_* is set, ask that provider once."""
+    call = lambda c, model: c.chat.completions.create(
+        model=model, messages=messages, response_format={"type": "json_object"}, temperature=temperature)
+    try:
+        r = call(client or llm_client(), os.environ.get("LLM_MODEL", "gemini-3.5-flash-lite"))
+    except Exception as e:
+        if client or not os.environ.get("LLM_FALLBACK_API_KEY"):
+            raise
+        log.warning("LLM %s failed (%s); using fallback", os.environ.get("LLM_MODEL"), type(e).__name__)
+        r = call(llm_client("LLM_FALLBACK"), os.environ["LLM_FALLBACK_MODEL"])
+    return r.choices[0].message.content or "{}"
 
 
 def _json(text: str) -> dict:
@@ -74,13 +94,10 @@ def _json(text: str) -> dict:
 
 
 def llm_claims(question: str, evidence: list[dict], client=None) -> dict:
-    client = client or llm_client()
-    msg = {"question": question, "evidence": [{k: e[k] for k in ("id", "tag", "text")} for e in evidence]}
-    r = client.chat.completions.create(
-        model=os.environ.get("LLM_MODEL", "gemini-3.5-flash-lite"),
-        messages=[{"role": "system", "content": SYSTEM}, {"role": "user", "content": json.dumps(msg, ensure_ascii=False)}],
-        response_format={"type": "json_object"}, temperature=0.1)
-    return _json(r.choices[0].message.content or "{}")
+    msg = {"question": question, "evidence": [{"id": e["id"], "source": e["cite"].strip("[]"), "tag": e["tag"],
+                                               "text": e["text"]} for e in evidence]}
+    return _json(_chat([{"role": "system", "content": SYSTEM},
+                        {"role": "user", "content": json.dumps(msg, ensure_ascii=False)}], 0.1, client))
 
 
 def synthesize(question: str, evidence: list[dict], *, use_llm: bool = True, client=None) -> dict:
@@ -91,7 +108,8 @@ def synthesize(question: str, evidence: list[dict], *, use_llm: bool = True, cli
             raw = llm_claims(question, evidence, client)
             claims = ground(raw.get("claims", []), evidence)
             if claims:
-                return {"claims": claims, "gaps": [str(g) for g in raw.get("gaps", [])], "mode": "llm"}
+                return {"claims": claims, "mode": "llm",
+                        "gaps": [str(g.get("text", g) if isinstance(g, dict) else g) for g in raw.get("gaps", [])]}
         except Exception as e:  # network/quota/JSON: fall back, never fabricate
             return {"claims": extractive(evidence), "gaps": [], "mode": f"extractive (llm failed: {type(e).__name__})"}
     return {"claims": extractive(evidence), "gaps": [], "mode": "extractive"}
@@ -126,7 +144,24 @@ def rti_questions(incident: dict | None, extra: list[str] = ()) -> list[dict]:
         yr = ", ".join(map(str, a.get("years", []))) or ""
         dist = ", ".join(a.get("districts", []))
         where = f"the accident registered at {ps} police station{f' ({dist})' if dist else ''}{f' in {yr}' if yr else ''}"
-    qs = [
+    if incident and not set(incident.get("employers", [])) & {"DTC", "DIMTS", "CESL", "STA"}:
+        qs = [  # not a bus matter: ask about the case and the authority's own duties
+            ("Police PIO", f"What is the current stage of the case arising from {where.replace('the accident', 'the matter')}, "
+                           "and on what date did it reach that stage?"),
+            ("Police PIO", "Which office is responsible for the case, and what is the prescribed time limit for each remaining step?"),
+            ("Concerned department PIO", "What action has the department taken on this matter, on which dates, and under which rule or order?"),
+        ]
+    else:
+        qs = _bus_questions(where)
+    out = []
+    for to, q in [*qs, *[("DTC PIO", e) for e in extra]]:
+        ok, ex, rewrite = rti_check(q)
+        out.append({"to": to, "question": q if ok else rewrite, "rewritten_from": None if ok else q, "exemption_avoided": ex})
+    return out
+
+
+def _bus_questions(where: str) -> list[tuple[str, str]]:
+    return [
         ("DTC PIO", f"Which company operated the bus involved in {where}, and from which depot?"),
         ("DTC PIO", f"Was the driver of that bus engaged by DTC or by the operator, and on what date?"),
         ("DTC PIO", "Was the driver's licence verified with the issuing RTO before deployment? On what date, and by which office?"),
@@ -136,11 +171,6 @@ def rti_questions(incident: dict | None, extra: list[str] = ()) -> list[dict]:
         ("DTC PIO", "Please give the concession-agreement clauses on driver qualification, verification, training and penalties."),
         ("DTC PIO", "How many operator-deployed drivers were found with invalid or fake licences in each of the last three years?"),
     ]
-    out = []
-    for to, q in [*qs, *[("DTC PIO", e) for e in extra]]:
-        ok, ex, rewrite = rti_check(q)
-        out.append({"to": to, "question": q if ok else rewrite, "rewritten_from": None if ok else q, "exemption_avoided": ex})
-    return out
 
 
 # --- structured extraction -------------------------------------------------
@@ -173,14 +203,9 @@ TENDER_PROMPT = ("Extract the tender/concession record. driver_clauses = verbati
 def extract_tender(text: str, source: str, *, extractor: str = "llm", client=None) -> TenderRecord:
     if extractor == "sgai":
         return _sgai_extract(text, source)
-    client = client or llm_client()
-    r = client.chat.completions.create(
-        model=os.environ.get("LLM_MODEL", "gemini-3.5-flash-lite"),
-        messages=[{"role": "system", "content": TENDER_PROMPT + " Return one JSON object with exactly these keys: "
-                   + ", ".join(TenderRecord.model_fields) + "."},
-                  {"role": "user", "content": text[:MAX_EXTRACT_CHARS]}],
-        response_format={"type": "json_object"}, temperature=0)
-    data = _json(r.choices[0].message.content or "{}")
+    data = _json(_chat([{"role": "system", "content": TENDER_PROMPT + " Return one JSON object with exactly these keys: "
+                         + ", ".join(TenderRecord.model_fields) + "."},
+                        {"role": "user", "content": text[:MAX_EXTRACT_CHARS]}], 0, client))
     if set(data) == {"properties"}:  # some models echo the JSON-schema wrapper
         data = data["properties"]
     data = {k: v for k, v in data.items() if v is not None}  # prompt allows null; let model defaults apply

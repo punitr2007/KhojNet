@@ -17,6 +17,8 @@ dependencies = [
     "pydantic>=2",
     "mcp>=1.10",
     "scrapegraph-py>=1.0",
+    "starlette>=0.40",
+    "uvicorn>=0.30",
 ]
 
 [project.scripts]
